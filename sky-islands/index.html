@@ -2,12 +2,12 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SMqeRDxrqdN6aMV9u3OX27VPoPx6RNzA6J2N8kR9+I0='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q72kWBs7bhYM4rbFSbj2OfuheO+YMQ6zlPuGGom2bJc='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none';">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1d4ea5">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Лети за рубиновыми сердцами. Управляй котом, собирай заряд и слова, открывай порталы на парящих островах.">
+<meta name="description" content="Решай задачи и учи английский. Получай энергию за верные ответы, летай между островами и открывай порталы.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 29 3 15C-4 6 9-3 16 6 23-3 36 6 29 15Z' fill='%23e92a54'/%3E%3C/svg%3E">
 <title>Три жизни · Небесные острова</title>
 <link rel="preload" href="cat.webp?v=ea81aca18e58" as="image" type="image/webp" fetchpriority="high">
@@ -162,6 +162,263 @@ kbd{border-radius:6px;background:#effaff;color:#143963;min-width:1.8em;text-alig
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 
 
+/* Flight energy. A turquoise battery is distinct from the numerical portal code. */
+.homeShortcuts{display:flex;align-items:center;justify-content:center;gap:10px}
+#flightMeters{
+ position:absolute;top:var(--t);left:50%;transform:translateX(-50%);
+ display:flex;align-items:stretch;justify-content:center;gap:9px;white-space:nowrap;max-width:60vw
+}
+#flightMeters #objective{position:static;transform:none;min-width:clamp(182px,22vw,318px);display:flex;flex-direction:column;justify-content:center}
+#supply{position:relative;display:flex;flex-direction:column;padding:7px 15px 8px;gap:6px;min-width:128px;border-radius:22px;border:2px solid #9af9f4;
+ background:linear-gradient(180deg,#0d547e,#0b2a57);color:#fff;box-shadow:inset 0 2px 0 #ffffff28,0 3px 0 #092d5e68,0 6px 12px #092d5e21}
+#supply:active{transform:translateY(2px)}
+.powerLine,.bank>span{display:flex;align-items:center;justify-content:center;gap:.22em;letter-spacing:-.03em}
+.powerLine{font-size:clamp(21px,3.8vmin,38px)}
+.powerLine svg,.bank svg,.reportHead svg,.earnText svg{fill:currentColor;color:#ffdf60;filter:drop-shadow(0 1.5px #af5a0e)}
+.plus{display:flex;justify-content:center;align-items:center;background:#baf9ff;color:#075376;border-radius:50%;height:1.16em;width:1.16em;line-height:1;font-size:.73em;padding-bottom:.06em;margin-left:.14em}
+.cells{display:flex;gap:4px;width:100%;height:9px}
+.cells i{display:block;position:relative;flex:1;background:#041e39a6;border:1px solid #c5f8ff66;border-radius:12px;overflow:hidden}
+.cells i:before{content:"";display:block;width:var(--filled);height:100%;background:linear-gradient(#c0fffd,#31f6cb 60%,#0bd8ba);border-radius:8px;transition:width .14s linear}
+#supply.low{border-color:#ffdf75;background:linear-gradient(#ab4829,#842f22)}
+#supply.low .cells i:before{background:#ffdf75}
+#supply.low .plus{color:#833813;background:#fff2ad}
+@media(min-aspect-ratio:9/10) and (max-width:1120px){
+ #flightMeters{max-width:54vw;gap:6px}
+ #flightMeters #objective{min-width:clamp(154px,22vw,235px);padding:7px 12px}
+ #supply{min-width:105px;border-radius:19px;padding:7px 10px}
+ .powerLine{font-size:23px}
+ #levelName{font-size:14px}
+}
+@media(min-aspect-ratio:9/10) and (max-width:800px){
+ #flightMeters{left:48%;max-width:52vw}
+ #flightMeters #objective{min-width:133px;padding:6px 10px}
+ #goalName{font-size:13px}#counter{font-size:20px}
+ .score{gap:9px}#supply{min-width:84px;padding:5px 8px}.powerLine{font-size:18px}
+ #flightMeters .cells{height:6px;gap:2px}#tools{gap:5px}#tools .round{width:37px}
+}
+@media(min-aspect-ratio:9/10) and (max-width:590px){
+ #levelName{display:none}#lives{position:absolute;display:grid;grid-template-columns:repeat(2,1fr)}
+ #lives img{height:22px;width:24px}#flightMeters{left:44%;max-width:59vw;gap:4px}
+ #flightMeters #objective{min-width:105px;border-radius:15px}
+ #tools .round{width:34px;font-size:16px}#game[data-scene=play] #full{display:none}
+ #goalName{font-size:12px}#counter{font-size:17px}
+}
+@media(max-aspect-ratio:9/10){
+ #flightMeters{top:calc(var(--t) + 60px);width:min(94vw,480px);max-width:calc(100vw - var(--l) - var(--r));gap:7px}
+ #flightMeters #objective{min-width:0;flex:auto;padding:7px 10px}
+ #flightMeters .score{gap:10px}
+ #supply{border-radius:18px;min-width:106px;padding:6px 10px;gap:5px}
+ .powerLine{font-size:22px}#flightMeters .cells{height:8px}
+ #counter{font-size:clamp(20px,5.9vw,27px)}#goalName{font-size:clamp(13px,3.65vw,18px)}
+ .homeShortcuts .soft{padding:.62em 1.1em}
+}
+@media(max-width:365px){
+ #flightMeters #supply{min-width:84px;padding:6px 8px}.powerLine{font-size:19px}.plus{margin-left:0}
+ #flightMeters .score{gap:6px}#flightMeters #objective{padding-inline:6px}
+ #counter{font-size:19px}#goalName{font-size:12px}.homeShortcuts .soft{padding:.58em .93em;font-size:14px}
+}
+@media(max-height:500px) and (min-aspect-ratio:9/10){
+ #supply,#flightMeters #objective{gap:3px;padding-block:4px;border-radius:15px}
+ #flightMeters #meter{margin-top:0}#flightMeters .cells{height:6px}
+ #flightMeters #counter,.powerLine{font-size:19px}
+ #tools .round{width:36px}
+}
+#sheet:has(#panel[data-view=dock]){background:#05235570;backdrop-filter:blur(3px);padding:13px 10px 19px}
+#panel[data-view=dock]{
+ width:min(558px,100%);max-height:calc(100dvh - max(36px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 18px));padding:0 24px 12px;
+ background:radial-gradient(ellipse at 70% 0%,#d1f6ff 0,#f6fcff 54%,#fffdf4);gap:13px;border:3px solid #e3faff;outline:0;scrollbar-width:thin;
+ container-type:inline-size;overflow-x:hidden
+}
+#panel[data-view=dock] button:focus-visible,#panel[data-view=journal] summary:focus-visible{outline:3px solid #165ac4;outline-offset:3px;box-shadow:none}
+.machine{
+ width:calc(100% + 48px);min-height:96px;display:flex;align-items:center;gap:10px;padding:10px 21px 12px 12px;position:relative;isolation:isolate;
+ color:#fff;background:radial-gradient(ellipse at 16% 105%,#19becc77,transparent 58%),linear-gradient(126deg,#0b588c 2%,#16488d 55%,#143872);
+ border-bottom:3px solid #7ae9ee;box-shadow:0 3px 9px #0f60ac1a
+}
+.machine:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(121deg,transparent 0,transparent 22px,#ffffff06 22px 33px);pointer-events:none}
+.machine img{width:88px;flex-shrink:0;height:68px;object-fit:contain;filter:drop-shadow(0 4px 5px #011b4a55)}
+#panel .machine h2{flex:1;letter-spacing:-.036em;font-size:clamp(19px,5.5cqw,29px);line-height:1.1;color:white;text-shadow:0 2px 1px #0d3578;text-align:left;padding:0;text-wrap:balance}
+.bank{min-width:123px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 13px 10px;background:#06204b80;border:1.5px solid #88dcff9e;border-radius:19px}
+.bank b{font-size:22px}.bank em{font-size:14px;font-weight:700;font-style:normal;color:#e0f6ff}
+#panel .earnText{font-size:16px;font-weight:650;line-height:1.4;margin-top:3px}
+#panel .earnText b{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;color:#005d6e;font-weight:850}
+.earnText svg{color:#ffc225;filter:drop-shadow(0 1px #9f4907)}
+.tracks{display:flex;align-items:center;padding:4px;border-radius:22px;background:#d6e9f7;width:100%;gap:3px}
+.tracks button{flex:1;color:#264970;font-size:15px;min-height:36px;line-height:1.1;white-space:normal;padding:5px 7px}
+.tracks button[aria-pressed=true]{background:#145896;box-shadow:inset 0 2px #4ba9e8,0 2.5px #0c4278;color:white}
+.study,.report{display:flex;flex-direction:column;align-items:stretch;width:100%;gap:14px}
+.caseTitle{font-size:14px;font-weight:750;color:#286082;text-align:center;padding-top:5px}
+.caseTitle span{margin:0 6px}
+#panel .taskPrompt{font-size:clamp(18px,4.35cqw,22px);font-weight:780;line-height:1.26;letter-spacing:-.018em;text-wrap:balance}
+.stem{font-size:clamp(18px,4.5cqw,23px);font-weight:720;line-height:1.26;color:#154e87;text-wrap:balance}
+.stem.equation{font-size:clamp(22px,6.8cqw,35px);line-height:1.2;display:flex;align-items:center;justify-content:center;gap:.2em;color:#112e5e;font-weight:880;white-space:pre;letter-spacing:-.03em}
+.gap{font-weight:900;color:#1167bd;letter-spacing:.08em}
+.stem output,.builtAnswer{border-radius:13px;background:#fff;border:2px solid #3496c7;box-shadow:inset 0 3px 3px #306ec018,0 1px 3px #2773a00b;color:#005680}
+.stem output{display:inline-flex;align-items:center;justify-content:center;min-width:2.24em;line-height:1.05;min-height:1.45em;padding:3px .23em}
+.numbers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px 10px;max-width:396px;align-self:center;width:100%;margin-bottom:3px}
+.nKey,.piece,.undoEntry,.moreFuel{
+ font-weight:820;background:linear-gradient(#fff,#e4f2ff);color:#0e4078;border:2px solid #9bc9e9;box-shadow:inset 0 1px 0 #fff,0 3px 0 #5c90bd;
+ font-size:21px;min-height:46px;padding:6px 10px;border-radius:15px;text-align:center
+}
+.nKey:hover,.piece:hover,.undoEntry:hover,.moreFuel:hover{border-color:#347ebf;filter:none;background:#fff}
+.nKey:active,.piece:active,.undoEntry:active,.moreFuel:active{box-shadow:0 1px 0 #4a78a6}
+.responses{display:flex;align-items:stretch;justify-content:center;gap:13px;width:100%;max-width:396px;align-self:center;margin-top:3px}
+#panel .responses .gold,#panel .reportBtns .gold{flex:1;min-width:0;font-size:22px;min-height:48px;padding:.52em 1.05em}
+#panel .responses .gold:disabled{opacity:1;background:#dce7ef;color:#536c85;border-color:#c5dcea;box-shadow:0 4px #a0bbcf;text-shadow:none}
+#panel .responses .gold:disabled:before{opacity:0}
+.undoEntry{width:65px;font-size:21px;align-self:stretch;margin-bottom:6px}
+.parts{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:11px 9px;margin:0 auto 5px;width:100%}
+.parts .piece{font-size:19px;min-height:44px;padding:.45em .78em}
+.parts.letters .piece{min-width:44px;font-size:22px;padding:5px 9px}
+.parts.pick{display:grid;grid-template-columns:1fr 1fr;max-width:425px}
+.parts.pick .piece{gap:6px;font-size:18px;white-space:normal;line-height:1.15}
+.piece small{color:#335881;font-size:13px;padding:3px 5px;border:1px solid #9fbfd9;border-radius:6px}
+.parts.pick .piece[aria-pressed=true]{background:#1b5b97;color:white;border-color:#2377aa;box-shadow:0 3px 0 #063d71}
+.parts.pick .piece[aria-pressed=true] small{color:#fff}
+.parts:not(.pick) .piece[aria-pressed=true]{opacity:.66;background:#cbe1ec;color:#4b6f83;box-shadow:0 1px #6392af;transform:translateY(2px)}
+.builtAnswer{font-size:clamp(20px,5cqw,24px);font-weight:800;letter-spacing:.012em;min-height:50px;display:block;padding:9px 12px;line-height:1.22;text-wrap:balance}
+.builtAnswer span{color:#7b9abb;font-size:16px}
+.study:has(.letters) .builtAnswer{letter-spacing:.22em}
+.hintLink,.faint{align-self:center;font-size:15px;font-weight:730;color:#225389;line-height:1.12;min-height:32px;padding:4px 12px}
+.hintLink svg{color:#956424}
+.faint{font-size:14px;min-height:33px;color:#425878}
+.hintLink:hover,.faint:hover{text-decoration:underline}
+.lessonTip,.because{padding:12px 17px;border-radius:17px;background:#e5f2fb;text-align:left;line-height:1.4;overflow-wrap:anywhere;font-weight:620;font-size:16px}
+.report{padding:12px 0 9px;gap:16px}
+.reportHead{display:flex;align-items:center;justify-content:center;gap:8px;font-size:25px;font-weight:880;color:#006653}
+.reportHead.needsWork{color:#913507;font-size:19px}
+.reportHead svg{font-size:26px}
+.reportHead.needsWork svg{color:#b45522;filter:none}
+#panel .report .solved{font-weight:850;font-size:clamp(23px,6.5cqw,33px);color:#0f3965;line-height:1.18;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
+.report .because{color:#124a64;background:#dcf4f3}
+.report.oops .because{color:#6e370f;background:#ffedcf}
+.myAnswer{color:#9e3827;font-size:16px;overflow-wrap:anywhere}
+.report .padNote{font-size:16px;line-height:1.3;font-weight:650;text-wrap:balance}
+.reportBtns{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:3px}
+#panel .reportBtns .gold{min-width:min(275px,97%)}
+.moreFuel{font-size:17px;min-height:42px;padding:9px 17px;border-radius:24px}
+.moreFuel svg{color:#086885}
+.fullTank{font-size:16px;color:#006758;font-weight:750}
+.bookFacts{display:flex;width:100%;justify-content:space-evenly;gap:10px}
+.bookFacts>div{display:grid;gap:2px;font-size:14px;font-weight:640}
+.bookFacts b{font-size:24px;font-weight:850;color:#07578e}
+.bookRows{display:grid;gap:8px;width:100%;text-align:left;overflow-wrap:anywhere}
+.journey{border:1px solid #b1d0e7;border-radius:16px;background:white;padding:2px 12px}
+.journey summary{cursor:pointer;min-height:46px;list-style-position:inside;padding:10px 0;font-size:16px;line-height:1.3;color:#123963}
+.journey summary span{display:inline;margin-right:8px;font-weight:800;white-space:nowrap}
+.learnOk,.repaired{color:#00634c}.learnNo{color:#95320e}
+#panel .journey p{font-size:15px;margin-bottom:9px}
+@media(max-width:540px){
+ #panel[data-view=dock]{padding:0 15px 9px;gap:11px;max-height:calc(100dvh - 33px)}
+ .machine{width:calc(100% + 30px);gap:9px;min-height:80px;padding:8px 12px 10px 8px}
+ .machine img{width:18%;max-width:71px;height:auto}.bank{min-width:96px;border-radius:16px;padding:8px 8px}.bank b{font-size:19px}.bank em{font-size:13px}.bank svg{width:17px}
+ #panel .earnText{font-size:15px}.caseTitle{font-size:13px;padding-top:2px}.study,.report{gap:12px}
+ .numbers{max-width:325px;gap:10px 8px}.nKey{padding:6px 7px;min-height:43px}
+ .tracks button{font-size:14px;padding-inline:5px}
+ .parts .piece{font-size:17px}.parts.letters .piece{font-size:19px;min-width:40px}
+ #panel .responses .gold,#panel .reportBtns .gold{font-size:20px}.undoEntry{width:53px}
+ #panel .report .solved{font-size:24px}.reportBtns{gap:13px}
+}
+@media(max-width:364px){
+ .machine img{display:none}.machine{padding-left:16px;min-height:72px}
+ .tracks button{font-size:13px;padding-inline:3px}
+ .parts.pick .piece{padding:6px;font-size:16px}
+ .stem.equation{font-size:21px}
+ .caseTitle{font-size:12px}
+ #panel .taskPrompt{font-size:17px}
+}
+@media(max-height:680px){
+ #panel[data-view=dock]{gap:7px;padding-bottom:7px}
+ .machine{min-height:61px;padding-block:6px}.machine img{height:48px}
+ #panel .machine h2{font-size:21px}
+ .bank{gap:2px;padding:4px 10px}.bank .cells{height:6px}
+ .caseTitle{padding-top:2px}.study,.report{gap:10px}
+ #panel .earnText{font-size:14px}
+ .tracks button{min-height:31px}
+ .hintLink,.faint{min-height:29px;font-size:14px}
+}
+@media(max-height:490px) and (min-width:535px){
+ #panel[data-view=dock]{width:min(816px,99vw);padding:0 15px 8px;gap:6px;max-height:94dvh}
+ .machine{width:calc(100% + 30px);justify-content:flex-start;gap:15px;padding:4px 12px;min-height:45px}
+ .machine img{height:38px;width:64px}.bank{flex-direction:row;align-items:center;gap:10px;justify-content:center;padding:4px 9px}.bank .cells{width:80px;height:7px}
+ #panel .earnText{margin:0;font-size:14px}.tracks{max-width:510px;padding:3px}
+ .tracks button{min-height:27px;font-size:14px}
+ .study{display:grid;grid-template-columns:1.14fr 1fr;grid-template-rows:auto auto 1fr auto;gap:7px 14px;align-items:center}
+ .study>*{grid-column:1}
+ .study .parts,.study .numbers{grid-row:1/4;grid-column:2;align-content:center;margin:0;gap:7px}
+ .study .nKey,.study .piece,.study .parts.letters .piece{min-height:35px;font-size:16px;border-radius:12px;padding:6px 11px}
+ .study .responses{grid-row:4;grid-column:2;margin:0}
+ .study .hintLink{grid-row:4;grid-column:1}
+ .study .lessonTip{grid-row:5;grid-column:1/-1}
+ .study .builtAnswer{min-height:40px;font-size:18px;padding:6px}
+ .study:has(.letters) .stem{display:none}
+ .study:has(.sentence) .builtAnswer{grid-row:3}
+ #panel .taskPrompt{font-size:17px}
+ .caseTitle{font-size:13px}#panel .responses .gold,#panel .reportBtns .gold{min-height:37px;font-size:18px;padding:.41em 1em}
+ .report{padding:6px 0;gap:8px}
+ .reportHead{font-size:19px}#panel .report .solved{font-size:23px}
+ .reportBtns{flex-direction:row;justify-content:center;gap:13px}
+ #panel .reportBtns .gold{min-width:0;max-width:246px}
+ .moreFuel{font-size:16px}
+ .report .padNote,#panel .because{font-size:15px}
+ .undoEntry{width:47px;font-size:17px}
+}
+
+/* Let the dark header use the full width without causing horizontal scrolling. */
+#panel[data-view=dock]{--gut:24px;padding-inline:0}
+#panel[data-view=dock]>.machine{width:100%}
+#panel[data-view=dock]>:is(.tracks,.study,.report){width:calc(100% - 2*var(--gut))}
+#panel[data-view=dock]>.earnText{padding-inline:var(--gut)}
+@media(max-width:540px),(max-height:490px) and (min-width:535px){#panel[data-view=dock]{--gut:15px}}
+@media(max-width:340px){#panel[data-view=dock]{--gut:12px}.machine .bank{max-width:97px}}
+
+/* Keep the equation and the keypad side by side in short phone windows. */
+@media(max-height:490px) and (min-width:535px){
+ .study{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}
+ .study .stem.equation{font-size:clamp(19px,3.7cqw,30px)}
+ .study .stem:not(.equation){font-size:clamp(16px,3.15cqw,21px)}
+ .study .parts.pick{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .study .parts .piece{padding-inline:7px;overflow-wrap:anywhere}
+ .study .parts.pick .piece{padding-inline:4px;gap:4px}
+ .study .piece small{font-size:12px;padding:1px 3px}
+ .study .builtAnswer{overflow-wrap:anywhere}
+}
+@media(max-height:355px) and (min-width:535px){
+ #sheet:has(#panel[data-view=dock]){padding-top:3px;padding-bottom:12px}
+ #panel[data-view=dock]{gap:4px;max-height:calc(100dvh - 15px);padding-bottom:5px}
+ .machine{min-height:37px;padding-block:2px}
+ .machine img{height:32px}
+ .machine .bank{padding-block:2px}
+ .machine .bank b{font-size:19px}
+ #panel .earnText{font-size:13px;line-height:1.25}
+ .study,.report{gap:4px 12px}
+ .study .caseTitle{padding-top:0}
+ .study .nKey,.study .piece,.study .parts.letters .piece{min-height:33px;padding-block:4px}
+ .study .numbers,.study .parts{gap:6px}
+ .study .parts.letters .piece{min-width:36px}
+ .study .builtAnswer{min-height:34px;padding:5px;font-size:16px}
+ #panel .taskPrompt{font-size:16px}
+ .report .because,#panel .report .because{padding:7px 13px;font-size:14px}
+ #panel .report .solved{font-size:21px}
+ .tracks button{min-height:26px}
+ #panel .faint{font-size:13px;min-height:25px;padding:3px 11px}
+}
+
+@media(max-width:400px) and (max-height:630px) and (max-aspect-ratio:9/10){
+ #panel[data-view=dock]{gap:5px}
+ .machine{min-height:55px;padding-block:4px}
+ .study{gap:7px}
+ #panel .taskPrompt{font-size:16px}
+ .study .stem:not(.equation){font-size:17px}
+ .study .parts.letters .piece{min-width:37px;font-size:17px}
+ .study .parts .piece{padding:6px 9px;min-height:40px}
+ .study .parts{gap:8px 6px}
+ .study .builtAnswer{font-size:18px;min-height:40px;padding:6px}
+ .study .responses{margin-top:0}
+ .study .responses .gold{padding:8px 15px}
+}
+
+
 </style></head><body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
 <symbol id="v-sound" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
@@ -180,6 +437,11 @@ kbd{border-radius:6px;background:#effaff;color:#143963;min-width:1.8em;text-alig
 <symbol id="v-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 <symbol id="v-number" viewBox="0 0 24 24"><path d="M6 3v8M2 7h8m5 0h7m-7 10h7M3 15l6 6m0-6-6 6" stroke-width="2.6"/></symbol>
 <symbol id="v-letters" viewBox="0 0 24 24"><path d="m2 18 5-13 5 13m-8-4h6m5-4h6v9h-6v-5h6"/></symbol>
+<symbol id="v-bolt" viewBox="0 0 24 24"><path d="M14.4 1 4.5 13h6.9l-1.6 10L20 9h-7z" fill="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="v-log" viewBox="0 0 24 24"><path d="M5 3.5h15V21H5a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2zm2 0V21M11 9h5m-5 4h3" stroke-width="2.1"/></symbol>
+<symbol id="v-erase" viewBox="0 0 24 24"><path d="M21 5H9l-7 7 7 7h12zM11 9l6 6m-6 0 6-6" stroke-width="2"/></symbol>
+<symbol id="v-check" viewBox="0 0 24 24"><path d="m3 13 6 6L21 5" stroke-width="3.1"/></symbol>
+<symbol id="v-home" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-6h4v6h5V9" stroke-width="2.2"/></symbol>
 </defs></svg>
 <main id="game" data-scene="load">
 <canvas id="sky" aria-label="Игровое поле с летающими островами, котом и порталом"></canvas>
@@ -198,13 +460,19 @@ kbd{border-radius:6px;background:#effaff;color:#143963;min-width:1.8em;text-alig
 <button data-do="words" aria-pressed="false"><svg><use href="#v-letters"/></svg>Слова</button>
 </div>
 <button data-do="start" id="start" class="gold"><svg><use href="#v-play"/></svg><span>Играть</span></button>
-<button class="soft" data-do="atlas"><svg><use href="#v-map"/></svg>Карта островов</button>
+<div class="homeShortcuts"><button class="soft" data-do="atlas"><svg><use href="#v-map"/></svg>Карта островов</button>
+<button class="soft" id="homeLog" data-do="journal" hidden><svg><use href="#v-log"/></svg>Итоги</button></div>
 </div>
 <div class="foot" id="foot">Беги, прыгай и собирай сердца. Открой портал!</div>
 </section>
 <section id="info" hidden aria-label="Раунд">
 <div id="identity"><b id="levelName"></b><div id="lives"></div></div>
-<div id="objective"><div class="score"><span id="goalName"></span><b id="counter"></b></div><div id="meter"></div></div>
+<div id="flightMeters">
+<button id="supply" data-do="refuel" title="Пополнить энергию (E)" aria-label="Пополнить энергию">
+<span class="powerLine"><svg><use href="#v-bolt"/></svg><b id="balance">0 с</b><span class="plus">+</span></span>
+<span id="tank" class="cells"><i></i><i></i><i></i></span>
+</button>
+<div id="objective"><div class="score"><span id="goalName"></span><b id="counter"></b></div><div id="meter"></div></div></div>
 <div id="callout" role="status" hidden></div>
 <div id="actions">
 <button class="action" id="rewind" data-do="undo" aria-label="Вернуть последнее сердце" title="Вернуть сердце (Z)"><svg><use href="#v-undo"/></svg><span>Вернуть</span></button>
@@ -236,7 +504,7 @@ const maps=[
   star:[237,193],tip:'Сделай второй прыжок в воздухе. Удерживай прыжок, чтобы планировать.'},
  {title:'Острова тумана',start:4,goal:15,ops:['+8','−3','+6','+1','−5'],word:'WIND',ru:'ветер',letters:'IWNDK',
   pads:[[102,448,204],[313,518,162],[372,281,164,1],[620,403,184,2,0,65],[847,238,167],[888,515,168],[1102,393,189]],
-  star:[602,179],wind:[[144,537,254]],tip:'Сердце со знаком минус снимает заряд. Можно пролететь над ним.'},
+  star:[602,179],wind:[[144,537,254]],tip:'Сердце со знаком минус уменьшает число. Можно пролететь над ним.'},
  {title:'Грозовой перевал',start:2,goal:14,ops:['+3','×2','+4','+6','−1'],word:'STAR',ru:'звезда',letters:'TASER',night:true,
   pads:[[120,494,236],[335,337,153],[535,520,184],[700,260,162,1],[837,446,171,2,42,26],[1056,556,181],[1093,272,210]],
   enemies:[[569,360,134,23,.8]],star:[351,165],tip:'Перепрыгни тучку или приземлись на неё сверху.'},
@@ -245,13 +513,13 @@ const maps=[
   enemies:[[603,387,58,56,1.25]],star:[886,183],wind:[[428,602,325]],tip:'Сначала прибавить, потом умножить? Попробуй сменить порядок.'},
  {title:'Водопады',start:12,goal:26,ops:['−4','÷2','+3','×3','−8','+7'],word:'CLOUD',ru:'облако',letters:'ULCOAD',
   pads:[[94,380,189],[289,524,146],[352,288,153],[544,415,148,2,21,70],[655,200,162],[782,552,187],[922,308,139,1],[1100,463,192]],
-  star:[134,186],enemies:[[840,403,121,13,1.08]],wind:[[479,575,321]],tip:'Деление сработает, только если заряд делится без остатка.'},
+  star:[134,186],enemies:[[840,403,121,13,1.08]],wind:[[479,575,321]],tip:'Деление сработает, только если число делится без остатка.'},
  {title:'Воздушная верфь',start:5,goal:37,ops:['+6','−2','×3','+5','−4','×2'],word:'HEART',ru:'сердце',letters:'TREAHS',
   pads:[[94,539,186],[298,448,151,2,0,49],[322,220,162],[528,367,171],[729,551,145],[781,238,169,2,63,0],[949,402,154],[1095,530,194]],
   star:[1085,200],enemies:[[580,511,67,21,1.12],[990,281,78,12,1.2]],tip:'Посмотри на весь маршрут. Лишнее сердце можно вернуть.'},
  {title:'Маяк созвездий',start:7,goal:35,ops:['+4','×3','−2','÷2','+6','×2'],word:'ISLAND',ru:'остров',letters:'DLSAIN',night:true,
   pads:[[103,520,204],[311,390,176],[471,204,149,1],[563,553,175,2,53,0],[680,361,162],[848,207,162],[921,528,173],[1100,378,194]],
-  star:[157,211],wind:[[390,588,340]],enemies:[[481,361,94,40,1.15],[845,363,65,102,1.18]],tip:'Собери заряд для последнего маяка и доберись до сундука.'}
+  star:[157,211],wind:[[390,588,340]],enemies:[[481,361,94,40,1.15],[845,363,65,102,1.18]],tip:'Подбери код для последнего маяка и доберись до сундука.'}
 ]
 function calc(v,op){
  const n=Number(op.slice(1))
@@ -294,13 +562,13 @@ function makeLevel(index,word){
  const goal=word?l.word:l.goal
  const val=word?'':l.start
  const g={index,word,l,pads,foes,items,goal,val,lives:3,star:false,time:0,log:[],rewinds:0,hints:0,falls:0,misses:0,
-   hint:-1,hintTime:0,notice:'',noticeTime:0,flash:0,spawn:0,ready:false,sol:route(goal,val,items,word),exit:pads.at(-1),
+   hint:-1,hintTime:0,notice:'',noticeTime:0,flash:0,spawn:0,lastPad:0,docked:false,ready:false,sol:route(goal,val,items,word),exit:pads.at(-1),
    p:{},pickFx:[],won:false,bonus:0,introTime:5,sky:0}
  resetHero(g)
  return g
 }
-function resetHero(g){
- const s=g.pads[g.spawn]
+function resetHero(g,island=g.spawn){
+ const s=g.pads[island]
  g.p={x:s.x,y:s.y,vx:0,vy:0,face:1,pad:s,standing:.1,coyote:.11,buffer:0,
   extra:true,glide:false,sail:1.08,drop:null,land:0,walk:0,flight:0,shield:1.1,launch:0}
 }
@@ -324,7 +592,7 @@ function collect(g,t){
  }
  if(v===null){
    t.wait=true;t.blink=.44;g.misses++
-   point(g,t.val[0]==='÷'?'Нужно деление без остатка':'Не хватает заряда для вычитания')
+   point(g,t.val[0]==='÷'?'Нужно деление без остатка':'Результат не может быть меньше нуля')
    emit(g,'reject',pos,t.val);return
  }
  t.used=true;g.val=v
@@ -336,7 +604,7 @@ function collect(g,t){
     point(g,'Портал открыт! Прыгай в него.',2.8)
     emit(g,'open',{x:g.exit.x,y:g.exit.y-72},'')
  }else if(!g.sol)point(g,'Тупик. Верни последнее сердце кнопкой ↶',5)
- else if(!g.word&&g.val>g.goal)point(g,'Перелёт! Теперь можно уменьшить заряд.',2)
+ else if(!g.word&&g.val>g.goal)point(g,'Перелёт! Теперь можно уменьшить число.',2)
  else{g.notice='';g.noticeTime=0}
 }
 function rewind(g){
@@ -461,6 +729,269 @@ function tick(g,dt,control){
     g.won=true;emit(g,'win',{x:g.exit.x,y:g.exit.y-63},'')
  }
 }
+
+
+// All content and the learning log live in this tab. The school is never contacted.
+const flightSchool=(()=>{
+ const dice=(a,b)=>a+Math.floor(Math.random()*(b-a+1))
+ function shuffled(list){
+   const out=list.slice()
+   for(let i=out.length-1;i>0;i--){
+      const n=dice(0,i)
+      ;[out[i],out[n]]=[out[n],out[i]]
+   }
+   if(out.length>1&&out.every((x,i)=>x===list[i]))out.push(out.shift())
+   return out
+ }
+ const countForm=(n,single,few,many)=>n+' '+([11,12,13,14].includes(n%100)?many:n%10===1?single:[2,3,4].includes(n%10)?few:many)
+ function mathTask(grade,unit){
+   const small=grade===0
+   let a=small?dice(3,9):dice(16,49),b=small?dice(2,9):dice(12,39),v=a+b
+   const x=dice(3,9),y=dice(3,9),z=dice(2,small?Math.min(6,v-1):6),n=x*y
+   const task=(topic,prompt,line,answer,example,why)=>({type:'number',grade,unit,topic,prompt,line,answer:String(answer),example,why})
+   if(grade===2){
+     switch(unit%8){
+       case 0:
+         return task('Обратный ход','Какое число было в начале?',`(□ + ${x}) × ${z} = ${(y+x)*z}`,y,
+            'Отменяй действия с конца. Например, если (число + 2) × 3 = 18, то 18 ÷ 3 − 2 = 4.',
+            `Сначала отмени умножение. ${(y+x)*z} ÷ ${z} = ${y+x}. Теперь ${y+x} − ${x} = ${y}.`)
+       case 1:
+         return task('Порядок действий','Вычисли значение выражения.',`${a} + ${x} × ${y} = □`,a+n,
+            'Без скобок сначала выполняй умножение. Например, 5 + 2 × 4 = 5 + 8 = 13.',
+            `Сначала ${x} × ${y} = ${n}. Затем ${a} + ${n} = ${a+n}.`)
+       case 2:
+         return task('Два действия','Какое число спрятано в окошке?',`${n+z} − □ × ${x} = ${z}`,y,
+            'Сначала узнай, сколько всего вычли, а потом найди неизвестный множитель.',
+            `Вычли ${n+z} − ${z} = ${n}. Чтобы найти множитель, раздели ${n} на ${x}. Получится ${y}.`)
+       case 3:
+         return task('Скобки','Вычисли и проверь порядок действий.',`(${x+y} − ${y}) × ${z} = □`,x*z,
+            'Действие в скобках идёт первым. Например, (9 − 3) × 4 = 6 × 4 = 24.',
+            `В скобках ${x+y} − ${y} = ${x}. После этого ${x} × ${z} = ${x*z}.`)
+       case 4:
+         return task('Деление и сумма','Какое число разделили?',`□ ÷ ${x} + ${z} = ${y+z}`,n,
+            'Сначала отмени прибавление, потом деление. Например, если число ÷ 3 + 4 = 9, то (9 − 4) × 3 = 15.',
+            `До прибавления было ${y+z} − ${z} = ${y}. Разделили ${y} × ${x} = ${n}.`)
+       case 5:
+         return task('Обратный ход','На какое число разделили сумму?',`(${n-z} + ${z}) ÷ □ = ${x}`,y,
+            'Вычисли сумму в скобках. Чтобы найти делитель, раздели сумму на результат.',
+            `Сумма равна ${n}. Делитель равен ${n} ÷ ${x} = ${y}.`)
+       case 6:
+         return task('Цена рейса',`Лётчик купил ${countForm(x,'один билет','одинаковых билета','одинаковых билетов')}. У него осталось ${countForm(z,'монета','монеты','монет')}. Сколько стоил один билет?`,`Было ${n+z} · Цена □`,y,
+            'Узнай, сколько всего потрачено, и раздели поровну между билетами.',
+            `Потрачено ${n+z} − ${z} = ${n}. За один билет заплатили ${n} ÷ ${x} = ${y}.`)
+       default:
+         return task('Равновесие','Заполни пропуск, чтобы обе части были равны.',`${n+z} − ${z} = □ × ${y}`,x,
+            'Сначала вычисли левую часть. Теперь найди недостающий множитель справа.',
+            `Слева получилось ${n}. Справа нужно ${n} ÷ ${y} = ${x}.`)
+     }
+   }
+   switch(unit%8){
+     case 0:
+       return task('Часть и целое','Сколько нужно прибавить?',`${a} + □ = ${v}`,b,
+        'Вычти известную часть из целого. Например, в равенстве 5 + □ = 12 пропущено число 12 − 5 = 7.',
+        `Целое равно ${v}. Если вычесть известную часть ${a}, останется ${v} − ${a} = ${b}.`)
+     case 1:
+       return task('Начальное число','До старта сняли часть груза. Сколько ящиков было сначала?',`□ − ${a} = ${b}`,v,
+        'Верни то, что сняли. К остатку прибавь число снятых ящиков.',
+        `Сняли ${a}, осталось ${b}. Сначала было ${b} + ${a} = ${v}.`)
+     case 2:
+       if(!small)return task('Равные группы','Найди пропущенный множитель.',`${x} × □ = ${n}`,y,
+         'Раздели результат на известный множитель. Например, 4 × □ = 20, значит, 20 ÷ 4 = 5.',
+         `Раздели ${n} на ${x}. Получится ${y}. Проверь умножением. ${x} × ${y} = ${n}.`)
+       return task('Переход через десяток','Дополни первое число до 10 и прибавь остаток.',`${x} + ${10-x+z} = □`,10+z,
+         'Например, 7 + 5 удобно разбить на 7 + 3 + 2.',
+         `До 10 не хватает ${10-x}. Остаётся прибавить ${z}. Ответ равен ${10+z}.`)
+     case 3:
+       return task('Разность','Какое число вычли?',`${v} − □ = ${b}`,a,
+         'Вычти то, что осталось, из того, что было. Например, из 13 осталось 5, значит, вычли 8.',
+         `Было ${v}, осталось ${b}. Вычли ${v} − ${b} = ${a}.`)
+     case 4:
+       if(!small)return task('Делитель','На какое число разделили?',`${n} ÷ □ = ${x}`,y,
+         'Раздели первое число на ответ. Например, если 18 ÷ □ = 3, то делитель равен 18 ÷ 3 = 6.',
+         `Делитель равен ${n} ÷ ${x} = ${y}. Проверка умножением даёт ${x} × ${y} = ${n}.`)
+       return task('Обратный ход','После прибавления получилось 20. С чего начали?',`□ + ${10+x} = 20`,10-x,
+        'Вычти известное слагаемое из 20.',`Вернись назад от 20 на ${10+x}. Получится ${10-x}.`)
+     case 5:
+       return task('Сравнение',`У первого пилота ${countForm(v,'звезда','звезды','звёзд')}, у второго ${a}. На сколько звёзд больше у первого?`,'Разница  □',b,
+         'Узнай, сколько звёзд нужно добавить второму пилоту, чтобы сравняться с первым.',
+         `Для сравнения вычти меньшее число из большего. ${v} − ${a} = ${b}.`)
+     case 6:
+       if(!small)return task('Делимое',`Яблоки разложили в ${countForm(x,'ящик','ящика','ящиков')}, по ${y} в каждый. Сколько было яблок?`,`□ ÷ ${x} = ${y}`,n,
+         'Число ящиков умножь на количество предметов в одном ящике.',`В каждом ящике по ${y}. Всего ${x} × ${y} = ${n}.`)
+       return task('Два шага','Сначала прибавь, потом вычти.',`${a} + ${b} − ${z} = □`,v-z,
+         'Можно сначала сложить два числа и уже от суммы вычесть третье.',`${a} + ${b} = ${v}. Затем ${v} − ${z} = ${v-z}.`)
+     default:
+       return task('Удобный счёт','Прибавь круглое число, потом убери лишнее.',`${a} + ${small?9:29} = □`,a+(small?9:29),
+         `Вместо ${small?9:29} прибавь ${small?10:30}, а потом вычти 1.`,
+         `${a} + ${small?10:30} = ${a+(small?10:30)}. Вычти 1 и получишь ${a+(small?9:29)}.`)
+   }
+ }
+
+ // Each lesson shares vocabulary with the route. Sentence chunks preserve one natural answer.
+ const lessons=[
+  {name:'Небо',
+   words:[['sky','небо','Birds are flying across the ___.','В конце слова буква y передаёт звук [aɪ].'],
+          ['blue','синий','The sky is ___ today.','В конце blue пишется сочетание ue.'],
+          ['fly','летать','How high can a bird ___?','В fly и sky одинаковый звук в конце и одинаковая последняя буква.']],
+   lines:[['Небо сегодня чистое.','The sky|is|clear|today.','В английском предложении перед признаком нужен глагол. The sky можно заменить на it, поэтому выбираем is.'],
+          ['Посмотри на небо!','Look|at|the|sky!','Когда мы направляем взгляд на предмет, после look ставим at.'],
+          ['В небе есть птица.','There|is|a bird|in the sky.','Чтобы сказать, что где-то есть один предмет, начни с There is.']],
+   grammar:[['The sky ___ clear yesterday.','was|were|is|are','Вчера небо было чистым.','Yesterday указывает на прошлое. Для одного предмета нужна форма was.'],
+            ['Two birds ___ flying across the sky now.','are|is|am|be','Сейчас две птицы летят по небу.','Two birds можно заменить на they. Для действия в этот момент нужна конструкция are + глагол с -ing.'],
+            ['Look ___ the sky! Can you see the plane?','at|on|to|with','Посмотри на небо! Видишь самолёт?','Look at означает «смотреть на». Сравни с look for, когда что-то ищут.']]},
+  {name:'Кот-пилот',
+   words:[['cat','кот','Our ___ has whiskers.','В начале cat звук [k] записывается буквой c.'],
+          ['paw','лапа','The cat puts one ___ on the map.','Слово заканчивается на aw, как draw.'],
+          ['tail','хвост','The cat has a long ___.','Сочетание ai здесь звучит так же, как в rain.']],
+   lines:[['У моего кота зелёные глаза.','My cat|has|green|eyes.','My cat можно заменить на it. В настоящем времени it сочетается с has.'],
+          ['Твой кот умеет прыгать?','Can|your cat|jump?','В вопросе с can на первое место выходит сам can. Дальше идут подлежащее и глагол.'],
+          ['Этот кот не любит дождь.','This cat|does|not|like|rain.','После does not используй начальную форму глагола без -s.']],
+   grammar:[['Our cat ___ over the fence every morning.','jumps|jump|jumping|is jump','Наш кот каждое утро перепрыгивает забор.','Every morning обозначает привычку. С our cat в Present Simple к jump прибавляется -s.'],
+            ['Does your cat ___ milk?','like|likes|liking|liked','Твой кот любит молоко?','Окончание третьего лица уже есть в does. После него используй like.'],
+            ['Our cat is sleeping. Please do not wake ___ up.','it|its|they|we','Наш кот спит. Пожалуйста, не буди его.','После wake нужно дополнение. It заменяет упомянутого кота, а its означает принадлежность.']]},
+  {name:'Ветер',
+   words:[['wind','ветер','The ___ moves the clouds.','В значении «ветер» гласная в wind произносится как в sit.'],
+          ['gust','порыв','A sudden ___ of wind shook the plane.','Один короткий порыв ветра по-английски a gust of wind.'],
+          ['kite','воздушный змей','My ___ flies high in the wind.','Последняя e не читается. Буква i звучит как в bike.']],
+   lines:[['Сегодня очень ветрено.','It|is|very|windy today.','О погоде говорят с it. К wind прибавляется -y, и получается признак windy.'],
+          ['Ветер открыл дверь.','The wind|opened|the|door.','К правильному глаголу open в прошедшем времени прибавляем -ed.'],
+          ['Мы можем запустить воздушного змея.','We|can|fly|a kite.','После can идёт глагол без to. Fly a kite означает «запускать воздушного змея».']],
+   grammar:[['It is much ___ today than it was yesterday.','windier|windy|windiest|wind','Сегодня намного ветренее, чем вчера.','Than подсказывает сравнение. В windy меняем y на i и прибавляем -er.'],
+            ['The wind was blowing when the pilot ___ the door.','closed|closes|closing|has close','Ветер дул, когда пилот закрыл дверь.','Was blowing описывает фон. Короткое завершённое действие на этом фоне выражаем Past Simple.'],
+            ['There is not ___ wind today.','much|many|a few|several','Сегодня почти нет ветра.','Здесь wind обозначает явление без подсчёта отдельных предметов. В отрицании подходит much.']]},
+  {name:'Звёзды',
+   words:[['star','звезда','One bright ___ shines above us.','В начале слова две согласные подряд, st.'],
+          ['night','ночь','We can see the stars at ___.','В night сочетание igh обозначает звук [aɪ].'],
+          ['bright','яркий','What a ___ star!','В bright и night одинаковое окончание на -ight.']],
+   lines:[['Я вижу яркую звезду.','I|can see|a bright|star.','У одной звезды есть артикль a. Он ставится перед прилагательным bright.'],
+          ['Сколько звёзд ты видишь?','How many|stars|can|you see?','После how many нужен предмет во множественном числе. В вопросе can идёт перед you.'],
+          ['Ночью звёзды ярко сияют.','The stars|shine brightly|at night.','Brightly отвечает на вопрос «как?», а выражение at night указывает время.']],
+   grammar:[['How ___ stars are on the flag?','many|much|long|often','Сколько звёзд на флаге?','Отдельные звёзды можно посчитать. Для вопроса об их количестве нужно how many.'],
+            ['That is ___ brightest star in the sky.','the|a|an|some','Это самая яркая звезда на небе.','Brightest выделяет один предмет среди остальных. Перед превосходной степенью здесь ставим the.'],
+            ['Last night we ___ a shooting star.','saw|see|seen|seeing','Прошлой ночью мы видели падающую звезду.','Last night задаёт завершённое прошлое. Вторая форма неправильного глагола see — saw.']]},
+  {name:'Луна',
+   words:[['moon','луна','A full ___ lit up the path.','В середине moon две одинаковые гласные oo.'],
+          ['light','свет','There is a bright ___ in the window.','В light буквы gh не произносятся, как и в night.'],
+          ['round','круглый','The full moon looks ___.','Сочетание ou произносится как в sound.']],
+   lines:[['Луна отражает солнечный свет.','The moon|reflects|sunlight.','Луна одна. Поэтому в Present Simple в конце reflects есть -s.'],
+          ['Ты когда-нибудь видел полную луну?','Have|you|ever seen|a full moon?','Для вопроса об опыте используй have, затем подлежащее и ever с третьей формой глагола.'],
+          ['Вчера луна была видна.','The moon|was|visible|yesterday.','Yesterday отправляет нас в прошлое. С the moon глагол be принимает форму was.']],
+   grammar:[['Have you ever ___ the moon through a telescope?','seen|saw|see|seeing','Ты когда-нибудь видел луну в телескоп?','После have в Present Perfect нужна третья форма. У see это seen.'],
+            ['___ moon goes around Earth.','The|An|These|Those','Луна обращается вокруг Земли.','Когда говорим о нашей Луне, собеседникам понятно, о каком объекте речь. Используем the.'],
+            ['The moon ___ not produce its own light.','does|do|is|has','Луна не излучает собственный видимый свет.','Для отрицания с глаголом produce и подлежащим в единственном числе используем does not.']]},
+  {name:'Облака',
+   words:[['cloud','облако','A dark ___ is hiding the sun.','В cloud сочетание ou звучит как в loud.'],
+          ['rain','дождь','The ___ is falling on the roof.','В середине rain гласные идут в порядке ai.'],
+          ['storm','буря','A ___ is coming. We can hear thunder.','Бурю или грозу по-английски называют storm. Слово начинается с st.']],
+   lines:[['Над морем много облаков.','There|are|many clouds|above the sea.','Clouds стоит во множественном числе. Поэтому выбираем There are.'],
+          ['Кажется, скоро пойдёт дождь.','It|looks like|it is going|to rain.','Конструкция be going to подходит для прогноза по видимым признакам.'],
+          ['Когда мы взлетели, шёл дождь.','It|was raining|when|we took off.','Was raining передаёт длительный фон. Took off обозначает момент взлёта.']],
+   grammar:[['Look at those clouds! It is going ___ rain.','to|for|at|by','Посмотри на эти облака! Сейчас пойдёт дождь.','В конструкции be going to перед глаголом нужен элемент to.'],
+            ['There ___ two dark clouds above us now.','are|is|am|was','Сейчас над нами два тёмных облака.','После there форма глагола зависит от количества. Для two clouds нужно are.'],
+            ['If it ___ tomorrow, we will stay inside.','rains|will rain|raining|rain','Если завтра пойдёт дождь, мы останемся дома.','После if в реальном условии о будущем ставим Present Simple. С it получится rains.']]},
+  {name:'Сердце',
+   words:[['heart','сердце','The pilot drew a red ___.','В heart после h идут две гласные подряд, ea.'],
+          ['beat','удар','I can hear every ___ of my heart.','В beat гласные ea звучат как в sea.'],
+          ['brave','храбрый','The ___ pilot flew through the storm.','В brave последняя e не читается, а буква a звучит как в name.']],
+   lines:[['Я выучил стихотворение наизусть.','I|learned|the poem|by heart.','By heart означает «наизусть». Здесь не надо переводить каждое слово отдельно.'],
+          ['Моё сердце бьётся быстрее.','My heart|is|beating|faster.','Is beating описывает то, что происходит сейчас. Faster передаёт сравнение.'],
+          ['Не падай духом!','Do|not|lose|heart!','Lose heart означает «падать духом». Отрицательный призыв начинается с do not.']],
+   grammar:[['I know this song ___ heart.','by|with|on|in','Я знаю эту песню наизусть.','By heart — устойчивое выражение. Предлог в нём всегда by.'],
+            ['His heart started ___ faster as he climbed.','beating|beats|beat|beaten','Когда он поднимался, его сердце стало биться быстрее.','После started можно поставить форму с -ing или to с глаголом. Здесь из этих двух моделей дана только beating.'],
+            ['The pilot was brave ___ to try again.','enough|too|very|so','Пилот был достаточно смел, чтобы попробовать снова.','Enough в значении «достаточно» ставится после прилагательного. Сравни с too, которое ставится перед ним.']]},
+  {name:'Остров',
+   words:[['island','остров','The boat sailed around the ___.','В island буква s пишется, но не произносится.'],
+          ['beach','пляж','We found shells on the sandy ___.','В конце beach звук [tʃ] обозначается сочетанием ch.'],
+          ['shore','берег','The boat reached the ___ before sunset.','Сочетание sh в начале shore передаёт звук [ʃ].']],
+   lines:[['На острове есть маяк.','There|is|a lighthouse|on the island.','Для объекта на острове нужен предлог on. С одним маяком говорим There is.'],
+          ['Мы ещё не добрались до острова.','We|have not|reached|the island yet.','Yet часто стоит в конце отрицания с Present Perfect. После reach предлог не нужен.'],
+          ['Если погода улучшится, мы отплывём.','If the weather|improves,|we|will set sail.','В условии после if используем Present Simple, в основной части — will и глагол.']],
+   grammar:[['We found ___ island on the map.','an|a|these|those','Мы нашли на карте остров.','Island начинается с гласного звука [aɪ]. Перед ним нужен an.'],
+            ['We have lived on this island ___ 2020.','since|for|during|from now','Мы живём на этом острове с 2020 года.','Since указывает точку отсчёта. For обозначает длительность, например for three years.'],
+            ['If we had a boat, we ___ sail to the island.','would|will|are|have','Если бы у нас была лодка, мы бы отправились на остров.','После if стоит Past Simple для воображаемого условия. В основной части ставим would и глагол.']]}
+ ]
+
+ const levels=[['До 20','До 100','Два шага'],['Слова','Фразы','Грамматика']]
+ const decoys=[
+  ['are','on','are'],['have','Is','likes'],['wind','open','to fly'],['an','much','bright'],
+  ['reflect','Did','were'],['is','raining','takes off.'],['by mind.','are','loses'],['in the island.','reached to','will improve,']
+ ]
+ function enTask(grade,unit){
+   const theme=Math.floor(unit/3),slot=unit%3
+   const lesson=lessons[theme]
+   const base={grade,unit,topic:lesson.name}
+   if(grade===0){
+     const [word,translation,line,why]=lesson.words[slot]
+     const items=word.toUpperCase().split('')
+     const extras='AEIOULNTRS'.split('').filter(a=>!items.includes(a))
+     const options=shuffled([...items,extras[dice(0,extras.length-1)]])
+     return {...base,type:'letters',prompt:'Составь слово «'+translation+'»',line,answer:items.join(''),options,size:items.length,why,
+      example:`Первая буква — ${items[0]}, последняя — ${items.at(-1)}. Одна буква лишняя.`}
+   }
+   if(grade===1){
+     const [prompt,plan,why]=lesson.lines[slot],items=plan.split('|')
+     const options=shuffled([...items,decoys[theme][slot]])
+     return {...base,type:'sentence',prompt,line:'',answer:items.join(' '),options,size:items.length,why,
+        example:`Начни с «${items[0]}». ${why}`}
+   }
+   const [line,values,translation,why]=lesson.grammar[slot]
+   const answers=values.split('|')
+   return {...base,type:'pick',prompt:translation,line,answer:answers[0],options:shuffled(answers),size:1,why,
+     example:why.slice(0,why.indexOf('. ')+1||why.length)}
+ }
+ const per=8*120,max=per*3
+ const init=word=>({word,grade:1,fuel:0,right:0,total:0,helped:0,recovered:0,added:0,
+              count:new Map(),recent:[],due:[],history:[],last:null})
+ function newTask(state,index,repeat=null){
+   const {word,grade}=state
+   const due=state.due.find(x=>x.grade===grade&&x.at<=state.total&&state.last!==x.key)
+   let unit,review=false
+   if(repeat){unit=repeat.unit;review=true}
+   else if(due){unit=due.unit;review=true}
+   else {
+     const group=grade+'/'+index
+     let offset=state.count.get(group)||0
+     for(let i=0;i<32;i++){
+        unit=word?((index+Math.floor(offset/3))%lessons.length)*3+(offset%3):(index*2+offset)%8
+        offset++
+        if(!state.recent.includes(grade+'/'+unit))break
+     }
+     state.count.set(group,offset)
+   }
+   let q
+   for(let j=0;j<7;j++){
+     q=word?enTask(grade,unit):mathTask(grade,unit)
+     if(!repeat||word||repeat.line!==q.line)break
+   }
+   const key=grade+'/'+unit
+   state.last=key;state.recent=[...state.recent,key].slice(-4)
+   return {...q,key,review,attempt:(repeat?.attempt||0)+1}
+ }
+ const join=(q,indices)=>indices.map(i=>q.options[i]).join(q.type==='sentence'?' ':'')
+ const display=(q,value)=>q.type==='number'?q.line.replace('□',value):q.type==='pick'||q.type==='letters'?q.line.replace('___',q.type==='letters'?value.toLowerCase():value):value
+ function answer(s,q,value,assisted=false){
+    if(q.closed||q.key!==s.last||q.grade!==s.grade||!value||s.fuel>=max)return null
+    q.closed=true
+    const correct=value===q.answer
+    const earned=correct?Math.min(max-s.fuel,per):0
+    const credit=Math.ceil((s.fuel+earned)/120)-Math.ceil(s.fuel/120)
+    s.fuel+=earned;s.added+=credit;s.total++
+    const needs=assisted||!correct||q.attempt>1
+    s.due=s.due.filter(row=>row.key!==q.key)
+    if(needs)s.due.push({key:q.key,grade:q.grade,unit:q.unit,at:s.total+2})
+    if(correct){
+       s.right++
+       if(assisted)s.helped++
+       if(q.review&&!needs)s.recovered++
+    }
+    const log={topic:q.topic,prompt:q.prompt,line:q.line,expected:q.answer,example:display(q,q.answer),given:value,
+       correct,assisted,review:q.review,earned:credit,why:q.why}
+    s.history.unshift(log)
+    if(s.history.length>60)s.history.pop()
+    return log
+ }
+ return {init,newTask,mathTask,enTask,answer,display,join,levels,per,max}
+})()
 
 
 const $=id=>document.getElementById(id)
@@ -779,6 +1310,287 @@ function field(state){
 }
 
 
+// An active second is 120 simulation steps. Waiting, answering and reading are free.
+// A jump consumes the same energy as running for the same amount of time.
+const tanks=[flightSchool.init(false),flightSchool.init(true)]
+const storeFor=word=>tanks[+word]
+const energyOf=()=>storeFor(g.word)
+const seconds=s=>Math.ceil(s.fuel/120)
+const prize=s=>Math.min(8,24-seconds(s))
+let dock=null,journalOrigin=null,visibleFuel=''
+function poweredTick(state,dt,control,s){
+   const p=state.p
+   if(state.lost||state.won)return 'done'
+   if(p.pad)state.lastPad=p.pad.i
+   const drive=!!control.axis||!!control.drop||p.buffer>0
+   if(!s.fuel)return 'empty'
+   if(state.docked&&!drive)return 'wait'
+   state.docked=false
+   if(drive||!p.pad||Math.abs(p.vx)>1){
+      s.fuel--
+      // A landing, fall or impact must never use up a life on the empty-tank step.
+      if(!s.fuel)return 'empty'
+   }
+   tick(state,dt,control)
+   if(state.p.pad)state.lastPad=state.p.pad.i
+   return 'run'
+}
+function safeLanding(state){
+   const where=state.p.pad?.i??state.lastPad??0
+   resetHero(state,where)
+   state.lastPad=where
+   state.p.shield=1.8
+   state.docked=true
+   state.flash=state.bonus=0
+   state.notice='';state.noticeTime=0
+   state.hint=-1;state.hintTime=0
+}
+function cells(fuel){
+   const cell=i=>'<i style="--filled:'+clamp((fuel-i*flightSchool.per)/flightSchool.per,0,1)*100+'%"></i>'
+   return [0,1,2].map(cell).join('')
+}
+function updateFuel(force=false){
+   const s=energyOf(),n=seconds(s)
+   const sig=Math.ceil(s.fuel/12)+'-'+n
+   if(!force&&sig===visibleFuel)return
+   visibleFuel=sig
+   $('balance').textContent=n+' с'
+   $('supply').classList.toggle('low',n<=3)
+   $('supply').setAttribute('aria-label','Энергия полёта, '+n+' с. '+(n<24?'Пополнить':'Полный запас'))
+   $('supply').title=n===24?'Полный запас':'Пополнить энергию (E)'
+   for(let i=0;i<3;i++)$('tank').children[i].style.setProperty('--filled',clamp((s.fuel-i*flightSchool.per)/flightSchool.per,0,1)*100+'%')
+}
+function goCharge(cause){
+   if(!g||g.won||g.lost)return
+   const s=energyOf()
+   if(cause==='manual'&&!prize(s)){point(g,'Запас энергии полон',1.8);return}
+   const airborne=!g.p.pad
+   dock={cause,airborne,island:g.p.pad?.i??g.lastPad,hasFlown:g.time>0,restore:cause==='empty'||airborne}
+   if(cause==='empty')cue('undo')
+   readQuestion()
+}
+function flyOn(){
+   if(!g||!dock||!energyOf().fuel)return
+   if(dock.restore){
+      safeLanding(g)
+      fx=[]
+   }else if(dock.hasFlown){
+      g.p.vx=0;g.p.vy=0;g.p.buffer=0;g.docked=true;g.p.shield=Math.max(g.p.shield,1.3)
+   }
+   dock=null;modal=''
+   setScene('play');setCamera(g,true)
+   lastHud='';updateFuel(true);hud()
+   $('game').focus({preventScroll:true})
+}
+function readQuestion(retry=null){
+   const s=energyOf()
+   const q=flightSchool.newTask(s,g.index,retry)
+   Object.assign(dock,{q,picks:[],num:'',help:q.attempt>=3,sawHelp:false,marked:null})
+   powerPanel()
+}
+function given(){
+   if(!dock)return ''
+   const {q,picks,num}=dock
+   return q.type==='number'?num:flightSchool.join(q,picks)
+}
+function taskReady(){
+   return dock.q.type==='number'?!!dock.num:dock.picks.length===dock.q.size
+}
+function fuelHeader(s,mode){
+   const title=dock?.marked?(dock.marked.correct?'Есть энергия!':'Разберём ошибку'):
+               mode==='empty'?'Энергия на нуле':mode==='manual'?'Дозарядка':'Перед полётом'
+   const charge='<div class="bank"><span>'+icon('bolt')+'<b>'+seconds(s)+' с</b><em> / 24 с</em></span><div class="cells">'+cells(s.fuel)+'</div></div>'
+   return '<div class="machine">'+pic('flight')+'<h2 id="panelTitle">'+title+'</h2>'+charge+'</div>'
+}
+function questionArea(q){
+   const explain=q.type==='letters'?'Собери слово · 1 лишняя буква':
+          q.type==='sentence'?'Собери фразу · 1 лишняя часть':
+          q.type==='pick'?'Вставь пропуск':'Введи число'
+   const stem=q.type==='number'?q.line.replace('□','<output id="typed" aria-label="Ответ">?</output>'):q.line.replace('___','<strong class="gap">___</strong>')
+   let widget=''
+   if(q.type==='number'){
+     widget='<div class="numbers" role="group" aria-label="Цифры">'+Array.from('1234567890',d=>button('digit',d,null,'nKey')).join('')+'</div>'
+   }else{
+      const opt=q.options.map((t,i)=>'<button class="piece" data-do="piece" data-i="'+i+'" lang="en">'+
+        (q.type==='pick'?'<small>'+(i+1)+'</small>':'')+'<span>'+t+'</span></button>').join('')
+      widget=(q.type==='pick'?'':'<output class="builtAnswer" id="typed" lang="en" aria-label="Ответ"></output>')+
+         '<div class="parts '+q.type+'" role="group" aria-label="Варианты">'+opt+'</div>'
+   }
+   const back=q.type==='pick'?'':'<button class="undoEntry" data-do="rub" title="Стереть (Backspace)" aria-label="Стереть последний символ или слово">'+icon('erase')+'</button>'
+   return '<section class="study"><div class="caseTitle">'+(q.review?'Повторение':q.topic)+'<span>·</span>'+explain+'</div><p class="taskPrompt">'+q.prompt+'</p>'+
+      (stem?'<div class="stem'+(q.type==='number'?' equation':'')+'"'+(q.type==='number'?'':' lang="en"')+'>'+stem+'</div>':'')+widget+
+      '<div class="responses">'+back+button('powerCheck','Проверить',null,'gold')+'</div>'+
+      '<button class="hintLink" data-do="powerHint" aria-expanded="'+dock.help+'">'+icon('hint')+(dock.help?'Скрыть подсказку':'Как решить?')+'</button>'+
+      '<div class="lessonTip" role="status" '+(dock.help?'':'hidden')+'>'+q.example+'</div></section>'
+}
+function paintAnswer(focus=false){
+   const q=dock.q,typed=$('typed')
+   if(q.type==='letters'||q.type==='sentence'){
+      const howMany=q.size-dock.picks.length
+      if(q.type==='letters')typed.textContent=given()+'·'.repeat(howMany)
+      else{
+         typed.textContent=given()
+         if(howMany)typed.append(Object.assign(document.createElement('span'),{textContent:'  '+Array(howMany).fill('___').join(' ')}))
+      }
+   }else if(typed)typed.textContent=given()||'?'
+   for(const b of $('panel').querySelectorAll('[data-do=piece]')){
+      const picked=dock.picks.includes(Number(b.dataset.i))
+      b.setAttribute('aria-pressed',String(picked))
+      if(q.type!=='pick')b.disabled=picked||taskReady()
+   }
+   for(const b of $('panel').querySelectorAll('.nKey'))b.disabled=dock.num.length>=3
+   const undo=$('panel').querySelector('.undoEntry')
+   if(undo)undo.disabled=!given()
+   const check=$('panel').querySelector('[data-do=powerCheck]')
+   check.disabled=!taskReady()
+   if(focus&&taskReady())check.focus({preventScroll:true})
+   if(focus)announce('Ответ '+(given()||'пуст'))
+}
+function reviewArea(s){
+   const record=dock.marked,ok=record.correct
+   const reward=ok?'+'+record.earned+' с полёта':'Энергия за верный ответ'
+   const state=className=>'<div class="reportHead '+className+'">'+icon(ok?'bolt':'hint')+reward+'</div>'
+   const correction=ok?'':'<div class="myAnswer">Твой ответ <b>'+record.given+'</b></div>'
+   const message=!ok?'':'<div class="padNote">'+(dock.airborne?'Ты вернёшься на островок, с которого взлетел.':dock.hasFlown?'Продолжишь с того же островка.':g.word?'В прыжке лови буквы слова «'+g.l.ru+'» по порядку.':'Лови сердца с действиями. Цель для портала — '+g.goal+'.')+'</div>'
+   const follow=ok?button('fly',dock.hasFlown?'Продолжить полёт':'В полёт','play','gold')+
+     (prize(s)?button('more','Ещё задание · +'+prize(s)+' с','bolt','moreFuel'):'<small class="fullTank">Полный запас энергии</small>'):
+     button('repair',dock.q.type==='number'&&dock.q.attempt<2?'Решить похожее':'Попробовать ещё раз','again','gold')
+   return '<section class="report '+(ok?'good':'oops')+'">'+state(ok?'':'needsWork')+
+      '<p class="solved">'+record.example+'</p>'+correction+'<p class="because">'+record.why+'</p>'+message+
+      '<div class="reportBtns">'+follow+'</div></section>'
+}
+function powerPanel(){
+   if(!dock||!g)return
+   const s=energyOf()
+   const headline=dock.airborne&&dock.cause==='empty'?'Продолжишь с островка, с которого взлетел.':
+     dock.cause==='empty'?'Полёт на паузе. Жизни и находки сохранены.':
+     dock.cause==='start'?'Заработай энергию для полёта.':'Время на островке не расходуется.'
+   const levels=flightSchool.levels[+s.word].map((t,i)=>'<button data-do="grade" data-i="'+i+'" aria-pressed="'+(s.grade===i)+'">'+t+'</button>').join('')
+   const instructions='<p class="earnText">'+headline+' <b>'+icon('bolt')+'+'+prize(s)+' с за верный ответ</b></p>'
+   const question=instructions+'<div class="tracks" role="group" aria-label="Выбери задания">'+levels+'</div>'+questionArea(dock.q)
+   const back=s.fuel?button('fly','Вернуться в полёт',null,'faint'):button('powerExit','В меню','home','faint')
+   const body=dock.marked?reviewArea(s):question
+   show('dock','',fuelHeader(s,dock.cause)+body+(!dock.marked||!dock.marked.correct?back:''),false)
+   if(!dock.marked){
+      paintAnswer()
+      $('panel').focus({preventScroll:true})
+   }
+}
+function journal(){
+   journalOrigin=scene==='home'?'home':modal
+   const s=storeFor(g?g.word:playingWords)
+   const rows=s.history.map(t=>'<details class="journey"><summary><span class="'+(t.correct?'learnOk':'learnNo')+'">'+(t.correct?'+'+t.earned+' с':'Разбор')+'</span><b>'+t.example+'</b></summary><p>'+t.prompt+'</p>'+
+      (!t.correct?'<p>Твой ответ — <b>'+t.given+'</b></p>':'')+'<p>'+t.why+'</p></details>').join('')
+   const head='<p class="sub">'+(s.word?'Английский':'Математика')+' · За эту игру</p>'+
+       '<div class="bookFacts"><div><b>'+s.right+' из '+s.total+'</b>верных ответов</div><div><b>'+s.added+' с</b>заработано</div></div>'+
+       (s.recovered?'<p class="repaired">Повторено без подсказок · '+s.recovered+'</p>':'')
+   show('journal','Итоги заданий',head+(rows?'<div class="bookRows">'+(s.history.length<s.total?'<small>Последние 60 ответов</small>':'')+rows+'</div>':'<p>Здесь появятся ответы из заданий на энергию.</p>')+
+          button('journalClose','Назад','left','moreFuel'),false)
+}
+function backToGame(){
+   if(journalOrigin==='complete')return complete()
+   if(journalOrigin==='lost')return lost()
+   if(journalOrigin==='pause')return pause()
+   return home()
+}
+function powerMenu(){
+   const s=energyOf()
+   show('dockMenu','Полёт на паузе','<p>Задание останется открытым. При выходе на главную маршрут начнётся заново.</p>'+
+      button('continueCharge','К заданию','bolt','gold')+'<div class="line">'+(s.fuel?button('fly','Продолжить полёт','play'):'')+button('home','На главную','home')+'</div>',false)
+}
+function powerAction(key,src){
+   if(key==='journal'){journal();return true}
+   if(key==='journalClose'){backToGame();return true}
+   if(key==='refuel'){
+      if(g&&(scene==='play'||modal==='pause'))goCharge('manual')
+      return true
+   }
+   if(!dock||!g||!['dock','dockMenu'].includes(modal))return false
+   const s=energyOf(),q=dock.q
+   if(key==='home')return false
+   if(key==='powerExit'){powerMenu();return true}
+   if(key==='continueCharge'){powerPanel();return true}
+   if(key==='fly'){flyOn();return true}
+   if(modal!=='dock')return true
+   if(dock.marked){
+      if(key==='repair'&&!dock.marked.correct)readQuestion(q)
+      if(key==='more'&&dock.marked.correct&&prize(s))readQuestion()
+      return true
+   }
+   if(key==='grade'){
+      const i=Number(src.dataset.i)
+      if(i!==s.grade&&i>=0&&i<=2){s.grade=i;readQuestion()}
+   }else if(key==='powerHint'){
+      dock.help=!dock.help
+      const tip=$('panel').querySelector('.lessonTip')
+      tip.hidden=!dock.help
+      src.setAttribute('aria-expanded',String(dock.help))
+      src.innerHTML=icon('hint')+(dock.help?'Скрыть подсказку':'Как решить?')
+      if(dock.help){
+          dock.sawHelp=true;tip.scrollIntoView({block:'nearest'});announce(tip.textContent)
+      }
+   }else if(key==='powerCheck'){
+      if(!taskReady())return true
+      const record=flightSchool.answer(s,q,given(),dock.sawHelp||dock.help)
+      if(record){
+        dock.marked=record
+        if(record.correct)dock.cause='manual'
+        cue(record.correct?'pick':'reject')
+        powerPanel()
+        announce((record.correct?'Верно. Плюс '+record.earned+' секунд. ':'Проверь ответ. ')+record.example+'. '+record.why)
+      }
+   }else{
+      if(key==='digit'&&q.type==='number'){
+         const d=String(src.textContent).trim()
+         if(/^\d$/.test(d)&&dock.num.length<3)dock.num=(dock.num==='0'?'':dock.num)+d
+      }else if(key==='piece'&&q.type!=='number'){
+         const n=Number(src.dataset.i)
+         if(!Number.isInteger(n)||!q.options[n])return true
+         if(q.type==='pick')dock.picks=[n]
+         else if(!taskReady()&&!dock.picks.includes(n))dock.picks.push(n)
+      }else if(key==='rub'){
+         if(q.type==='number')dock.num=dock.num.slice(0,-1)
+         else dock.picks.pop()
+      }else return true
+      paintAnswer(true)
+   }
+   return true
+}
+function powerKey(e){
+   if(scene!=='modal'||!['dock','dockMenu','journal'].includes(modal))return false
+   if(e.code==='Escape'){
+      e.preventDefault()
+      if(!e.repeat){
+        if(modal==='journal')backToGame()
+        else if(modal==='dockMenu')powerPanel()
+        else if(dock.marked?.correct||dock.cause==='manual'&&energyOf().fuel)flyOn()
+        else powerMenu()
+      }
+      return true
+   }
+   if(e.code==='Tab')return false
+   if(e.repeat){if(e.code!=='Tab')e.preventDefault();return true}
+   if(modal!=='dock'||dock.marked)return true
+   const q=dock.q
+   if(e.code==='Enter'||e.code==='NumpadEnter'){
+      if(!e.target?.closest?.('button')||e.target?.closest?.('[data-do=digit],[data-do=powerCheck],[data-do=piece]')&&taskReady()){
+         e.preventDefault();powerAction('powerCheck')
+      }
+   }else if(e.key==='Backspace'||e.key==='Delete'){
+      e.preventDefault();powerAction('rub')
+   }else if(q.type==='number'&&/^\d$/.test(e.key)){
+      e.preventDefault();powerAction('digit',{textContent:e.key})
+   }else if(q.type==='letters'&&/^Key[A-Z]$/.test(e.code)){
+      e.preventDefault()
+      const i=q.options.findIndex((t,n)=>t===e.code.slice(3)&&!dock.picks.includes(n))
+      if(i!==-1)powerAction('piece',{dataset:{i}})
+   }else if(q.type!=='number'&&/^[1-9]$/.test(e.key)){
+      e.preventDefault();powerAction('piece',{dataset:{i:Number(e.key)-1}})
+   }
+   return true
+}
+
+
 let g=null,playingWords=false,scene='load',touchMode=matchMedia('(pointer:coarse)').matches
 let last=0,acc=0,modal='',parentScene='home',winDelay=0
 let fx=[],lastHud='',sound=false,audioCtx
@@ -882,16 +1694,19 @@ function setMode(word){
  for(const el of $('mode').children)el.setAttribute('aria-pressed',String((el.dataset.do==='words')===word))
  const score=scores(),next=maps.findIndex((_,i)=>!score[i])
  $('start').querySelector('span').textContent=next>0?'Остров '+(next+1):'Играть'
- $('foot').textContent=word?'Собери английское слово из летающих сердец.':'Собирай заряд в прыжке и открывай порталы!'
+ const s=storeFor(word)
+ $('homeLog').hidden=!s.total
+ $('foot').textContent=s.fuel?'Запас энергии · '+seconds(s)+' с полёта':(word?'Учи английский':'Решай задачи')+' и получай энергию для полёта!'
 }
 function home(){
- g=null;fx=[];modal='';setScene('home');setMode(playingWords)
+ g=null;dock=null;fx=[];modal='';setScene('home');setMode(playingWords)
 }
 function start(i){
  if(!Number.isInteger(i)||!maps[i])i=0
- fx=[];g=makeLevel(i,playingWords)
+ fx=[];dock=null;g=makeLevel(i,playingWords)
  setScene('play');modal='';lastHud='';setCamera(g,true)
- hud()
+ hud();updateFuel(true)
+ if(!energyOf().fuel){goCharge('start');return}
  $('game').focus({preventScroll:true})
 }
 function announce(msg){$('sr').textContent=msg}
@@ -910,18 +1725,19 @@ function sayGame(state){
  ][i]
 }
 function updateMapControls(){
- const short=vw<600
+ const short=vw<1030
  $('levelName').textContent=short?'Остров '+(g.index+1)+' из '+maps.length:(g.index+1)+' / '+maps.length+'  ·  '+g.l.title
 }
 function hud(){
  if(!g)return
- const message=g.noticeTime>0?g.notice:g.ready?'Портал открыт!':!g.sol?'Верни последнее сердце ↶':g.introTime>0?sayGame(g):''
+ updateFuel()
+ const message=g.docked&&g.time>0?($('game').classList.contains('touch')?'Ты на островке. Нажми стрелку или прыгни.':'Ты на островке. Нажми → или пробел.'):g.noticeTime>0?g.notice:g.ready?'Портал открыт!':!g.sol?'Верни последнее сердце ↶':g.introTime>0?sayGame(g):''
  const signature=[g.index,g.word,g.val,g.ready,g.lives,g.star,message,g.log.length,vw].join('|')
  if(signature===lastHud)return
  lastHud=signature;updateMapControls()
  $('lives').innerHTML=[0,1,2].map(i=>pic('ruby','',i<g.lives?'':'off')).join('')+pic('star','',g.star?'':'off')
  $('lives').setAttribute('aria-label','Осталось жизней — '+g.lives+(g.star?'. Звезда собрана':''))
- $('goalName').textContent=g.word?g.l.ru.toUpperCase():g.ready?'Готово':'Заряд'
+ $('goalName').textContent=g.word?g.l.ru.toUpperCase():g.ready?'Готово':'Цель'
  $('counter').textContent=g.word?g.val+'·'.repeat(g.goal.length-g.val.length):g.val+' / '+g.goal
  $('objective').classList.toggle('ready',g.ready)
  const fraction=g.word?g.val.length/g.goal.length:g.val/g.goal
@@ -938,13 +1754,16 @@ function show(type,title,text,canClose=true){
  if(scene!=='modal')parentScene=scene
  modal=type;setScene('modal')
  const panel=$('panel')
- panel.innerHTML='<h2 id="panelTitle">'+title+'</h2>'+text+(canClose?closeButton():'')
+ panel.dataset.view=type
+ panel.tabIndex=-1
+ panel.innerHTML=(title?'<h2 id="panelTitle">'+title+'</h2>':'')+text+(canClose?closeButton():'')
  panel.scrollTop=0
  const b=panel.querySelector('button.gold,button.current')||panel.querySelector('button')
  if(b)b.focus({preventScroll:true})
 }
 function clearSheet(){
  if(scene!=='modal')return
+ if(modal==='dock'||modal==='dockMenu'||modal==='journal')return
  if(g?.lost||g?.won||modal==='complete'||modal==='lost')return home()
  if(modal==='help'||modal==='atlas'){
    if(parentScene==='play'&&g){setMode(g.word);pause();return}
@@ -956,21 +1775,24 @@ function clearSheet(){
 function pause(){
  if(!g||g.won||g.lost)return
  if(scene!=='play')parentScene='play'
- const detail=g.word?'Собери слово «'+g.l.ru+'» по-английски.':'Набери ровно '+g.goal+'. Начальный заряд — '+g.l.start+'.'
+ const detail=g.word?'Собери слово «'+g.l.ru+'» по-английски.':'Набери ровно '+g.goal+'. Начальное число — '+g.l.start+'.'
  const sub=g.log.length?(g.word?g.val:g.log.map(v=>v.before+' '+v.op[0]+' '+v.op.slice(1)+' = '+v.after).join(' · ')):''
  show('pause','Пауза','<p class="sub">Остров '+(g.index+1)+'  ·  '+g.l.title+'</p>'+
  '<p>'+detail+'</p>'+(sub?'<p class="details">'+sub+'</p>':'')+
  button('resume','Продолжить','play','gold')+'<div class="line">'+button('retry','Сначала','again')+button('help','Правила','help')+
- button('atlas','Карта','map')+button('home','На главную')+'</div>')
+ button('atlas','Карта','map')+button('home','На главную')+'</div>'+
+ '<div class="line">'+(prize(energyOf())?button('refuel','Пополнить энергию','bolt'):'')+button('journal','Итоги заданий','log')+'</div>')
 }
 function help(){
  const row=(k,t)=>'<p>'+pic(k)+'<span>'+t+'</span></p>'
  const move=$('game').classList.contains('touch')?'Стрелки внизу — бег. Правая кнопка — прыжок.':'Беги стрелками или A и D. Пробел — прыжок.'
  show('help','Как играть',
-   '<div class="rules">'+row('leap',move+' Нажми ещё раз в воздухе для <b>двойного прыжка</b>.')+
+   '<div class="rules">'+row('flight','<b>Верный ответ даёт 8 секунд движения.</b> Нажми молнию, чтобы пополнить запас. На месте энергия не тратится.')+
+   row('stand','Когда энергия закончится, откроются задания. После них кот вернётся на <b>последний островок</b>.')+
+   row('leap',move+' Нажми ещё раз в воздухе для <b>двойного прыжка</b>.')+
    row('feather','Удерживай прыжок, чтобы <b>планировать</b>. Отпусти для приземления.')+
    row('ruby',playingWords?'Лови буквы по порядку. Собери <b>английское слово</b> по русской подсказке.':
-   'Касайся сердец, чтобы изменить заряд. Цель справа от черты. Каждое действие применяется <b>сразу</b>. Кнопка ↶ возвращает последнее сердце.')+
+   'Касайся сердец, чтобы изменить число. Цель справа от черты. Каждое действие применяется <b>сразу</b>. Кнопка ↶ возвращает последнее сердце.')+
    row('storm','Падая в облака или задевая тучку сбоку, теряешь жизнь. <b>Прыгни сверху</b>, чтобы оттолкнуться.')+
    row('gate','Когда портал откроется, войди в него. Золотая звезда на острове даёт дополнительную награду.')+
    '</div>'+button('back','Понятно',null,'gold'))
@@ -980,13 +1802,13 @@ function atlas(){
  const a=scores(),sum=a.reduce((x,y)=>x+y,0)
  const list=maps.map((l,i)=>'<button data-do="to" data-level="'+i+'" class="'+(l.night?'night ':'')+((g?.index??0)===i?'current':'')+'" aria-label="'+(i+1)+'. '+l.title+', звёзд '+(a[i]||0)+'">'+
  (i+1)+'<small>'+(playingWords?l.ru:'цель '+l.goal)+'</small><span>'+rating(a[i]||0)+'</span></button>').join('')
- show('atlas','Карта островов','<p class="sub">'+(playingWords?'Английские слова':'Заряд портала')+' · Звёзды '+sum+' / '+maps.length*3+'</p>'+
+ show('atlas','Карта островов','<p class="sub">'+(playingWords?'Английские слова':'Код портала')+' · Звёзды '+sum+' / '+maps.length*3+'</p>'+
  '<div class="atlas">'+list+'</div><p>Выбери любой остров. Чем дальше, тем сложнее маршрут.</p>'+
  '<div class="line">'+button('swap',playingWords?'Перейти к числам':'Перейти к словам',playingWords?'number':'letters')+button('home','На главную')+'</div>')
 }
 function lost(){
  show('lost','Ещё один полёт?',pic('leap','','panelHero')+'<p>Три жизни закончились. Звёзды за пройденные острова остались у тебя.</p>'+
- button('retry','Попробовать снова','again','gold')+'<div class="line">'+button('atlas','Карта','map')+button('home','На главную')+'</div>',false)
+ button('retry','Попробовать снова','again','gold')+'<div class="line">'+button('journal','Итоги заданий','log')+button('atlas','Карта','map')+button('home','На главную')+'</div>',false)
 }
 function complete(){
  const rank=1+Number(g.star)+Number(g.falls===0&&g.hints===0&&g.rewinds===0&&g.misses===0)
@@ -999,7 +1821,7 @@ function complete(){
    (final?pic('chest','','panelHero'):'')+'<div class="rating" aria-label="'+rank+' звёзд из 3">'+rating(rank)+'</div>'+
    '<p class="details">'+summary+'</p><p>'+advice+'</p>'+
    button(final?(done?'alternate':'atlas'):'next',label,'play','gold')+
-   '<div class="line">'+button('retry','Ещё раз','again')+button('atlas','Карта','map')+button('home','На главную')+'</div>',false)
+   '<div class="line">'+button('journal','Итоги заданий','log')+button('retry','Ещё раз','again')+button('atlas','Карта','map')+button('home','На главную')+'</div>',false)
 }
 function act(key,src){
  if(key==='sound'){
@@ -1007,6 +1829,7 @@ function act(key,src){
    return
  }
  audioOpen()
+ if(powerAction(key,src))return
  switch(key){
    case 'fullscreen':
      try{
@@ -1024,7 +1847,7 @@ function act(key,src){
    case 'pause':pause();break
    case 'undo':if(scene==='play')rewind(g);break
    case 'hint':if(scene==='play')guide(g);break
-   case 'resume':if(g){setScene('play');hud()}break
+   case 'resume':if(g&&energyOf().fuel){setScene('play');hud()}break
    case 'help':help();break
    case 'atlas':atlas();break
    case 'swap':setMode(!playingWords);atlas();break
@@ -1039,8 +1862,11 @@ document.addEventListener('click',e=>{
 function pressKey(e){
  if(e.metaKey||e.ctrlKey||e.altKey)return
  const k=e.code
+ if(powerKey(e))return
+ if(scene==='play'&&k==='KeyE'&&!e.repeat){e.preventDefault();goCharge('manual');return}
  if(k==='Tab'&&scene==='modal'){
-   const bs=[...$('panel').querySelectorAll('button:not(:disabled)')]
+   const bs=[...$('panel').querySelectorAll('button:not(:disabled),details>summary')]
+   if(document.activeElement===$('panel')){e.preventDefault();bs[e.shiftKey?bs.length-1:0]?.focus();return}
    if(e.shiftKey&&document.activeElement===bs[0]){e.preventDefault();bs.at(-1).focus()}
    if(!e.shiftKey&&document.activeElement===bs.at(-1)){e.preventDefault();bs[0].focus()}
    return
@@ -1049,7 +1875,7 @@ function pressKey(e){
    if(!e.repeat){if(scene==='play')pause();else if(scene==='modal')clearSheet()}
    return
  }
- if(scene==='home'&&!e.repeat&&(k==='Enter'||k==='Space')&&!e.target.closest('button')){
+ if(scene==='home'&&!e.repeat&&(k==='Enter'||k==='Space')&&!e.target?.closest?.('button')){
    e.preventDefault();act('start');return
  }
  if(scene!=='play')return
@@ -1117,7 +1943,9 @@ function frame(now){
        acc+=dt
        const ctrl=controlState()
        while(acc>=1/120){
-         tick(g,1/120,ctrl);acc-=1/120
+         const step=poweredTick(g,1/120,ctrl,energyOf())
+         acc-=1/120
+         if(step==='empty'){goCharge('empty');break}
          if(g.lost||g.won)break
        }
        setCamera(g,false,dt)
