@@ -2,12 +2,12 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q72kWBs7bhYM4rbFSbj2OfuheO+YMQ6zlPuGGom2bJc='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UnoR2gLcaEGjtKSYytBgumaRg/a5fMJ8FjPpGIEjeCs='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none';">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1d4ea5">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Решай задачи и учи английский. Получай энергию за верные ответы, летай между островами и открывай порталы.">
+<meta name="description" content="Введи ответ, получи энергию и отправляйся в полёт. Собирай кристаллы и открывай портал.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 29 3 15C-4 6 9-3 16 6 23-3 36 6 29 15Z' fill='%23e92a54'/%3E%3C/svg%3E">
 <title>Три жизни · Небесные острова</title>
 <link rel="preload" href="cat.webp?v=ea81aca18e58" as="image" type="image/webp" fetchpriority="high">
@@ -69,7 +69,7 @@ h1{font:950 min(7.42vw,14.5vh,135px)/1 "Arial Black","Avenir Next",Montserrat,Ar
 #actions{display:flex;position:absolute;bottom:var(--b);right:var(--r);gap:10px}
 .action{border-radius:24px;min-height:44px;padding:.6em 1em;font-size:clamp(14px,2vmin,18px)}
 #guide svg{color:#ffe078}
-#rewind.warn{background:#b74232;outline:3px solid #ffcf55}
+
 #keys{position:absolute;bottom:var(--b);left:var(--l);white-space:nowrap;display:flex;align-items:center;gap:.46em;font-size:clamp(13px,1.9vmin,19px);padding:.45em .85em;font-weight:690;border-radius:30px}
 kbd{border-radius:6px;background:#effaff;color:#143963;min-width:1.8em;text-align:center;padding:.26em .5em;font:inherit;font-weight:800;font-size:.94em;line-height:1.15;box-shadow:0 2px #a6ccf0}
 #touch{display:none}#game.touch #touch{display:flex;align-items:flex-end;position:absolute;bottom:var(--b);left:var(--l);right:var(--r);justify-content:flex-start;gap:14px}
@@ -253,32 +253,18 @@ kbd{border-radius:6px;background:#effaff;color:#143963;min-width:1.8em;text-alig
 .stem{font-size:clamp(18px,4.5cqw,23px);font-weight:720;line-height:1.26;color:#154e87;text-wrap:balance}
 .stem.equation{font-size:clamp(22px,6.8cqw,35px);line-height:1.2;display:flex;align-items:center;justify-content:center;gap:.2em;color:#112e5e;font-weight:880;white-space:pre;letter-spacing:-.03em}
 .gap{font-weight:900;color:#1167bd;letter-spacing:.08em}
-.stem output,.builtAnswer{border-radius:13px;background:#fff;border:2px solid #3496c7;box-shadow:inset 0 3px 3px #306ec018,0 1px 3px #2773a00b;color:#005680}
-.stem output{display:inline-flex;align-items:center;justify-content:center;min-width:2.24em;line-height:1.05;min-height:1.45em;padding:3px .23em}
 .numbers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px 10px;max-width:396px;align-self:center;width:100%;margin-bottom:3px}
-.nKey,.piece,.undoEntry,.moreFuel{
+.nKey,.undoEntry,.moreFuel{
  font-weight:820;background:linear-gradient(#fff,#e4f2ff);color:#0e4078;border:2px solid #9bc9e9;box-shadow:inset 0 1px 0 #fff,0 3px 0 #5c90bd;
  font-size:21px;min-height:46px;padding:6px 10px;border-radius:15px;text-align:center
 }
-.nKey:hover,.piece:hover,.undoEntry:hover,.moreFuel:hover{border-color:#347ebf;filter:none;background:#fff}
-.nKey:active,.piece:active,.undoEntry:active,.moreFuel:active{box-shadow:0 1px 0 #4a78a6}
+.nKey:hover,.undoEntry:hover,.moreFuel:hover{border-color:#347ebf;filter:none;background:#fff}
+.nKey:active,.undoEntry:active,.moreFuel:active{box-shadow:0 1px 0 #4a78a6}
 .responses{display:flex;align-items:stretch;justify-content:center;gap:13px;width:100%;max-width:396px;align-self:center;margin-top:3px}
 #panel .responses .gold,#panel .reportBtns .gold{flex:1;min-width:0;font-size:22px;min-height:48px;padding:.52em 1.05em}
 #panel .responses .gold:disabled{opacity:1;background:#dce7ef;color:#536c85;border-color:#c5dcea;box-shadow:0 4px #a0bbcf;text-shadow:none}
 #panel .responses .gold:disabled:before{opacity:0}
 .undoEntry{width:65px;font-size:21px;align-self:stretch;margin-bottom:6px}
-.parts{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:11px 9px;margin:0 auto 5px;width:100%}
-.parts .piece{font-size:19px;min-height:44px;padding:.45em .78em}
-.parts.letters .piece{min-width:44px;font-size:22px;padding:5px 9px}
-.parts.pick{display:grid;grid-template-columns:1fr 1fr;max-width:425px}
-.parts.pick .piece{gap:6px;font-size:18px;white-space:normal;line-height:1.15}
-.piece small{color:#335881;font-size:13px;padding:3px 5px;border:1px solid #9fbfd9;border-radius:6px}
-.parts.pick .piece[aria-pressed=true]{background:#1b5b97;color:white;border-color:#2377aa;box-shadow:0 3px 0 #063d71}
-.parts.pick .piece[aria-pressed=true] small{color:#fff}
-.parts:not(.pick) .piece[aria-pressed=true]{opacity:.66;background:#cbe1ec;color:#4b6f83;box-shadow:0 1px #6392af;transform:translateY(2px)}
-.builtAnswer{font-size:clamp(20px,5cqw,24px);font-weight:800;letter-spacing:.012em;min-height:50px;display:block;padding:9px 12px;line-height:1.22;text-wrap:balance}
-.builtAnswer span{color:#7b9abb;font-size:16px}
-.study:has(.letters) .builtAnswer{letter-spacing:.22em}
 .hintLink,.faint{align-self:center;font-size:15px;font-weight:730;color:#225389;line-height:1.12;min-height:32px;padding:4px 12px}
 .hintLink svg{color:#956424}
 .faint{font-size:14px;min-height:33px;color:#425878}
@@ -315,14 +301,12 @@ kbd{border-radius:6px;background:#effaff;color:#143963;min-width:1.8em;text-alig
  #panel .earnText{font-size:15px}.caseTitle{font-size:13px;padding-top:2px}.study,.report{gap:12px}
  .numbers{max-width:325px;gap:10px 8px}.nKey{padding:6px 7px;min-height:43px}
  .tracks button{font-size:14px;padding-inline:5px}
- .parts .piece{font-size:17px}.parts.letters .piece{font-size:19px;min-width:40px}
  #panel .responses .gold,#panel .reportBtns .gold{font-size:20px}.undoEntry{width:53px}
  #panel .report .solved{font-size:24px}.reportBtns{gap:13px}
 }
 @media(max-width:364px){
  .machine img{display:none}.machine{padding-left:16px;min-height:72px}
  .tracks button{font-size:13px;padding-inline:3px}
- .parts.pick .piece{padding:6px;font-size:16px}
  .stem.equation{font-size:21px}
  .caseTitle{font-size:12px}
  #panel .taskPrompt{font-size:17px}
@@ -345,14 +329,11 @@ kbd{border-radius:6px;background:#effaff;color:#143963;min-width:1.8em;text-alig
  .tracks button{min-height:27px;font-size:14px}
  .study{display:grid;grid-template-columns:1.14fr 1fr;grid-template-rows:auto auto 1fr auto;gap:7px 14px;align-items:center}
  .study>*{grid-column:1}
- .study .parts,.study .numbers{grid-row:1/4;grid-column:2;align-content:center;margin:0;gap:7px}
- .study .nKey,.study .piece,.study .parts.letters .piece{min-height:35px;font-size:16px;border-radius:12px;padding:6px 11px}
+ .study .numbers{grid-row:1/4;grid-column:2;align-content:center;margin:0;gap:7px}
+ .study .nKey{min-height:35px;font-size:16px;border-radius:12px;padding:6px 11px}
  .study .responses{grid-row:4;grid-column:2;margin:0}
  .study .hintLink{grid-row:4;grid-column:1}
  .study .lessonTip{grid-row:5;grid-column:1/-1}
- .study .builtAnswer{min-height:40px;font-size:18px;padding:6px}
- .study:has(.letters) .stem{display:none}
- .study:has(.sentence) .builtAnswer{grid-row:3}
  #panel .taskPrompt{font-size:17px}
  .caseTitle{font-size:13px}#panel .responses .gold,#panel .reportBtns .gold{min-height:37px;font-size:18px;padding:.41em 1em}
  .report{padding:6px 0;gap:8px}
@@ -377,11 +358,6 @@ kbd{border-radius:6px;background:#effaff;color:#143963;min-width:1.8em;text-alig
  .study{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}
  .study .stem.equation{font-size:clamp(19px,3.7cqw,30px)}
  .study .stem:not(.equation){font-size:clamp(16px,3.15cqw,21px)}
- .study .parts.pick{grid-template-columns:repeat(2,minmax(0,1fr))}
- .study .parts .piece{padding-inline:7px;overflow-wrap:anywhere}
- .study .parts.pick .piece{padding-inline:4px;gap:4px}
- .study .piece small{font-size:12px;padding:1px 3px}
- .study .builtAnswer{overflow-wrap:anywhere}
 }
 @media(max-height:355px) and (min-width:535px){
  #sheet:has(#panel[data-view=dock]){padding-top:3px;padding-bottom:12px}
@@ -393,10 +369,8 @@ kbd{border-radius:6px;background:#effaff;color:#143963;min-width:1.8em;text-alig
  #panel .earnText{font-size:13px;line-height:1.25}
  .study,.report{gap:4px 12px}
  .study .caseTitle{padding-top:0}
- .study .nKey,.study .piece,.study .parts.letters .piece{min-height:33px;padding-block:4px}
- .study .numbers,.study .parts{gap:6px}
- .study .parts.letters .piece{min-width:36px}
- .study .builtAnswer{min-height:34px;padding:5px;font-size:16px}
+ .study .nKey{min-height:33px;padding-block:4px}
+ .study .numbers{gap:6px}
  #panel .taskPrompt{font-size:16px}
  .report .because,#panel .report .because{padding:7px 13px;font-size:14px}
  #panel .report .solved{font-size:21px}
@@ -410,13 +384,121 @@ kbd{border-radius:6px;background:#effaff;color:#143963;min-width:1.8em;text-alig
  .study{gap:7px}
  #panel .taskPrompt{font-size:16px}
  .study .stem:not(.equation){font-size:17px}
- .study .parts.letters .piece{min-width:37px;font-size:17px}
- .study .parts .piece{padding:6px 9px;min-height:40px}
- .study .parts{gap:8px 6px}
- .study .builtAnswer{font-size:18px;min-height:40px;padding:6px}
  .study .responses{margin-top:0}
  .study .responses .gold{padding:8px 15px}
 }
+
+
+/* One flight mode, two subjects. Only manually entered answers earn energy. */
+#mission{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.46em;color:white;background:#0c3977df;padding:.55em 1.1em;
+ border-radius:50px;font-weight:720;box-shadow:0 2px 6px #052e6754;font-size:clamp(15px,1.98vmin,21px)}
+#mission i{font-weight:930;color:#ffe174;font-style:normal}
+#startPanel{gap:clamp(12px,2.2vmin,26px)}
+.foot{display:flex;align-items:center;justify-content:center;gap:.6em;line-height:1.15;padding:.43em 1em}
+.foot img{height:1.65em;width:1.86em;object-fit:contain}
+#gemIcon{display:flex;align-items:center;justify-content:center}
+#gemIcon img{height:1.48em;width:1.54em;object-fit:contain}
+#gemIcon{font-size:clamp(18px,2.6vmin,30px)}
+#objective .score{gap:.48em}
+#goalName{font-size:clamp(15px,2.1vmin,21px)}
+#counter{font-size:clamp(21px,3.5vmin,36px)}
+#objective:not(.ready) #meter:before{background:linear-gradient(#89fffc,#18cbed)}
+#panel .atlas button small{display:flex;gap:3px;align-items:center;justify-content:center;font-weight:810;font-size:15px}
+#panel .atlas button small img{width:18px;height:19px;object-fit:contain;filter:none}
+#panel .details img{height:1.33em;width:1.52em;object-fit:contain;vertical-align:-.26em}
+#panel .checkpoint{display:flex;align-items:center;justify-content:center;line-height:1.28;gap:8px}
+.checkpoint img{height:2.5em;width:2.5em;object-fit:contain}
+.checkpoint img:last-child{width:3em}
+.study input{font-family:inherit;font-weight:800;text-align:center;border:2px solid #2386c0;background:#fff;border-radius:14px;
+ box-shadow:inset 0 2px 3px #23557620,0 2px 0 #27579124;color:#0c4680;outline:0;touch-action:manipulation;user-select:text;
+ -webkit-user-select:text;caret-color:#0e549e}
+.study input:focus{box-shadow:0 0 0 4px #2accf852;border-color:#075797}
+.study input::placeholder{opacity:1;color:#50708e}
+.study .equation input{font-size:1em;min-height:1.5em;width:2.4em;padding:.06em .15em;line-height:1.12}
+.manual{width:100%;max-width:396px;align-self:center}
+.manual input{font-size:22px;min-height:50px;width:100%;padding:8px 10px}
+.manual input::placeholder{font-weight:600;font-size:.78em}
+#langTip{margin:9px 0 6px;font-size:15px;color:#9c381d;font-weight:700}
+.stem .gap{display:inline-block;min-width:2.45em;letter-spacing:.1em;color:#126198}
+#panel .report .myAnswer{color:#85361e;font-weight:640;font-size:16px}
+#panel .report.oops .solved{color:#153e69}
+#panel .report .myAnswer b{color:#8d2c13}
+#game.touch #actions{right:50%;transform:translate(50%);bottom:calc(var(--b) + 6px)}
+#game.touch #actions .action{width:auto;border-radius:26px;padding:.2em 1em;font-size:16px}
+#game.touch #actions .action span{display:inline;font-size:14px}
+#info #touch{pointer-events:none}
+@media(max-width:1000px){
+ #objective #goalName{display:none}
+ #flightMeters #objective{min-width:134px}
+ #objective .score{gap:9px}
+ #objective.ready #counter{font-size:19px}
+}
+@media(max-aspect-ratio:9/10){
+ #startPanel{gap:clamp(12px,1.98vh,21px);top:66%}
+ #mode button{padding-inline:.95em}
+ #mission{font-size:clamp(12px,3.45vw,17px);gap:.36em;padding:.6em .85em}
+ #game.touch #actions .action{width:47px;height:47px;border-radius:50%;padding:0;font-size:20px}
+ #game.touch #actions{right:calc(var(--r) + 86px);transform:none}
+ #game.touch #actions .action span{display:none}
+ #flightMeters #objective{min-width:0}
+ #objective #goalName{display:inline;font-size:clamp(12px,3.28vw,16px)}
+ #objective .score{gap:6px}
+ #objective #counter{font-size:clamp(19px,5.47vw,26px)}
+ #objective.ready #counter{font-size:clamp(16px,4.45vw,21px)}
+ #objective.ready #goalName{display:none}
+ #gemIcon{font-size:17px}
+}
+@media(max-width:365px){
+ #mode button{padding-inline:.88em;font-size:14px}
+ #titleArt{margin-bottom:4px}
+ #startPanel{gap:12px;top:68%}
+ #mission{font-size:12px}
+ #game.touch #actions{right:calc(var(--r) + 74px)}
+ #game.touch #actions .action{width:43px;height:43px}
+ #objective .score{gap:5px}
+ #objective #goalName{display:none}
+ .manual input{font-size:19px;min-height:44px}
+ #panel .checkpoint{font-size:14px}
+}
+@media(max-height:560px) and (min-aspect-ratio:9/10){
+ #startPanel{gap:clamp(8px,2.3vh,12px);top:53%}
+ #mission{font-size:clamp(12px,3.45vh,16px);padding:.45em .86em}
+ #mode button{padding-inline:.93em}
+ #start{font-size:clamp(21px,5.55vh,27px)}
+ #titleArt{margin:0}
+ #game.touch #actions .action{width:43px;height:43px;padding:0;font-size:20px}
+ #game.touch #actions .action span{display:none}
+ #gemIcon{font-size:15px}
+ #flightMeters #objective{min-width:104px}
+ #objective.ready #counter{font-size:15px}
+ #objective .score{gap:5px}
+ #panel .checkpoint img{max-height:34px}
+}
+@media(max-height:490px) and (min-width:535px){
+ .study.writing .manual{grid-row:1 / 4;grid-column:2;align-self:center}
+ .manual input{font-size:19px;min-height:45px}
+}
+@media(max-height:350px) and (min-aspect-ratio:9/10){
+ #mode button{font-size:13px;min-height:28px}
+ #startPanel{gap:8px}
+ #startPanel .soft{min-height:30px;padding:.42em .97em}
+ #mission{font-size:12px;gap:.3em;padding:.36em .63em}
+ #start{min-height:42px;font-size:20px}
+ #titleArt p{font-size:14px}
+ #home #startPanel h1{font-size:42px}
+}
+
+@media(max-height:740px) and (max-aspect-ratio:9/10),(max-height:560px) and (min-aspect-ratio:9/10){
+ #home .foot{display:none}
+}
+@media(max-height:490px) and (min-aspect-ratio:9/10){
+ #game.touch #callout{max-width:min(78vw,490px);padding:.36em .8em;top:calc(var(--t) + 48px)}
+}
+@media(max-height:360px) and (min-aspect-ratio:9/10){
+ #game.touch #callout{max-width:72vw;font-size:12px;top:calc(var(--t) + 47px);padding:.27em .76em}
+}
+#sheet.editText{top:var(--kbTop,0px);height:var(--kbHeight,100dvh);bottom:auto}
+#sheet.editText #panel[data-view=dock]{max-height:calc(var(--kbHeight,100dvh) - 29px)}
 
 
 </style></head><body>
@@ -428,7 +510,6 @@ kbd{border-radius:6px;background:#effaff;color:#143963;min-width:1.8em;text-alig
 <symbol id="v-pause" viewBox="0 0 24 24"><path stroke-width="5.4" d="M7.5 5v14m9-14v14"/></symbol>
 <symbol id="v-play" viewBox="0 0 24 24"><path d="m6 3 15 9-15 9Z" fill="currentColor"/></symbol>
 <symbol id="v-map" viewBox="0 0 24 24"><path d="m2 5 7-2 6 3 7-2v15l-7 2-6-3-7 2zm7-2v15m6-12v15" stroke-width="2.2"/></symbol>
-<symbol id="v-undo" viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 0 1 0 12h-4M10 4l-6 6 6 6" transform="translate(0,-1)"/></symbol>
 <symbol id="v-hint" viewBox="0 0 24 24"><path d="M9 17c-1-3-4-4-4-8a7 7 0 0 1 14 0c0 4-3 5-4 8zm1 4h4m-5-12q0-3 3-3"/></symbol>
 <symbol id="v-left" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7" stroke-width="3.8"/></symbol>
 <symbol id="v-right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" stroke-width="3.8"/></symbol>
@@ -455,15 +536,16 @@ kbd{border-radius:6px;background:#effaff;color:#143963;min-width:1.8em;text-alig
 <section id="home" hidden aria-label="Начало игры">
 <div id="startPanel">
 <div id="titleArt"><h1>Три жизни</h1><p>Небесные острова</p></div>
-<div id="mode" role="group" aria-label="Выбери маршрут">
-<button data-do="math" aria-pressed="true"><svg><use href="#v-number"/></svg>Числа</button>
-<button data-do="words" aria-pressed="false"><svg><use href="#v-letters"/></svg>Слова</button>
+<div id="mode" role="group" aria-label="Предмет для зарядки">
+<button data-do="math" aria-pressed="true"><svg><use href="#v-number"/></svg>Математика</button>
+<button data-do="words" aria-pressed="false"><svg><use href="#v-letters"/></svg>Английский</button>
 </div>
+<div id="mission"><span>Введи ответ</span><i>→</i><span>Получи энергию</span><i>→</i><span>Лети</span></div>
 <button data-do="start" id="start" class="gold"><svg><use href="#v-play"/></svg><span>Играть</span></button>
 <div class="homeShortcuts"><button class="soft" data-do="atlas"><svg><use href="#v-map"/></svg>Карта островов</button>
 <button class="soft" id="homeLog" data-do="journal" hidden><svg><use href="#v-log"/></svg>Итоги</button></div>
 </div>
-<div class="foot" id="foot">Беги, прыгай и собирай сердца. Открой портал!</div>
+<div class="foot" id="foot">Собирай кристаллы и прыгай в портал!</div>
 </section>
 <section id="info" hidden aria-label="Раунд">
 <div id="identity"><b id="levelName"></b><div id="lives"></div></div>
@@ -472,10 +554,9 @@ kbd{border-radius:6px;background:#effaff;color:#143963;min-width:1.8em;text-alig
 <span class="powerLine"><svg><use href="#v-bolt"/></svg><b id="balance">0 с</b><span class="plus">+</span></span>
 <span id="tank" class="cells"><i></i><i></i><i></i></span>
 </button>
-<div id="objective"><div class="score"><span id="goalName"></span><b id="counter"></b></div><div id="meter"></div></div></div>
+<div id="objective"><div class="score"><span id="gemIcon"></span><span id="goalName">Кристаллы</span><b id="counter"></b></div><div id="meter"></div></div></div>
 <div id="callout" role="status" hidden></div>
 <div id="actions">
-<button class="action" id="rewind" data-do="undo" aria-label="Вернуть последнее сердце" title="Вернуть сердце (Z)"><svg><use href="#v-undo"/></svg><span>Вернуть</span></button>
 <button class="action" id="guide" data-do="hint" title="Показать направление (H)" aria-label="Подсказка"><svg><use href="#v-hint"/></svg><span>Подсказка</span></button>
 </div>
 <div id="keys"><kbd>←</kbd><kbd>→</kbd> Бег <kbd>Пробел</kbd> Прыжок <span>·</span> Удерживай для полёта</div>
@@ -493,79 +574,51 @@ kbd{border-radius:6px;background:#effaff;color:#143963;min-width:1.8em;text-alig
 'use strict'
 const sources={"cat":"cat.webp?v=ea81aca18e58","props":"props.webp?v=54af351007e9","items":"items.webp?v=962b32a23e4b","sky":"sky.webp?v=12094b50ec08","night":"night.webp?v=e664d24fe19a"}
 // Each point is the centre of a one-way landing strip. The first strip is
-// the harbour, the last is the lighthouse. Hearts ride their own islands.
+// the harbour, the last is the lighthouse. Crystals travel with their islands.
 const W=1200,H=680
 const maps=[
- {title:'Первый полёт',start:0,goal:7,ops:['+3','+4','+2','+6'],word:'SKY',ru:'небо',letters:'SKAY',
+ {title:'Первый полёт',
   pads:[[117,512,232],[359,459,166],[603,362,190],[594,553,171],[836,495,180],[1082,383,231]],
-  star:[808,202],tip:'Прыгай к сердцам. Набери ровно 7 и войди в портал.'},
- {title:'Попутный ветер',start:1,goal:17,ops:['+4','+2','+7','+6','+5'],word:'CAT',ru:'кот',letters:'COAET',
+  star:[808,202]},
+ {title:'Попутный ветер',
   pads:[[100,528,192],[312,419,166],[490,258,157,1],[598,510,189,2,57,0],[789,356,165],[938,543,152],[1092,245,207]],
-  star:[237,193],tip:'Сделай второй прыжок в воздухе. Удерживай прыжок, чтобы планировать.'},
- {title:'Острова тумана',start:4,goal:15,ops:['+8','−3','+6','+1','−5'],word:'WIND',ru:'ветер',letters:'IWNDK',
+  star:[237,193]},
+ {title:'Острова тумана',
   pads:[[102,448,204],[313,518,162],[372,281,164,1],[620,403,184,2,0,65],[847,238,167],[888,515,168],[1102,393,189]],
-  star:[602,179],wind:[[144,537,254]],tip:'Сердце со знаком минус уменьшает число. Можно пролететь над ним.'},
- {title:'Грозовой перевал',start:2,goal:14,ops:['+3','×2','+4','+6','−1'],word:'STAR',ru:'звезда',letters:'TASER',night:true,
+  star:[602,179],wind:[[144,537,254]]},
+ {title:'Грозовой перевал',night:true,
   pads:[[120,494,236],[335,337,153],[535,520,184],[700,260,162,1],[837,446,171,2,42,26],[1056,556,181],[1093,272,210]],
-  enemies:[[569,360,134,23,.8]],star:[351,165],tip:'Перепрыгни тучку или приземлись на неё сверху.'},
- {title:'Часовые механизмы',start:3,goal:23,ops:['×3','+2','−4','+7','×2','+1'],word:'MOON',ru:'луна',letters:'OMANOS',night:true,
+  enemies:[[569,360,134,23,.8]],star:[351,165]},
+ {title:'Часовые механизмы',night:true,
   pads:[[98,521,190],[221,304,154,1],[388,462,162,2,36,16],[577,236,155],[588,576,151],[790,393,164,2,0,61],[996,530,155],[1081,269,218]],
-  enemies:[[603,387,58,56,1.25]],star:[886,183],wind:[[428,602,325]],tip:'Сначала прибавить, потом умножить? Попробуй сменить порядок.'},
- {title:'Водопады',start:12,goal:26,ops:['−4','÷2','+3','×3','−8','+7'],word:'CLOUD',ru:'облако',letters:'ULCOAD',
+  enemies:[[603,387,58,56,1.25]],star:[886,183],wind:[[428,602,325]]},
+ {title:'Водопады',
   pads:[[94,380,189],[289,524,146],[352,288,153],[544,415,148,2,21,70],[655,200,162],[782,552,187],[922,308,139,1],[1100,463,192]],
-  star:[134,186],enemies:[[840,403,121,13,1.08]],wind:[[479,575,321]],tip:'Деление сработает, только если число делится без остатка.'},
- {title:'Воздушная верфь',start:5,goal:37,ops:['+6','−2','×3','+5','−4','×2'],word:'HEART',ru:'сердце',letters:'TREAHS',
+  star:[134,186],enemies:[[840,403,121,13,1.08]],wind:[[479,575,321]]},
+ {title:'Воздушная верфь',
   pads:[[94,539,186],[298,448,151,2,0,49],[322,220,162],[528,367,171],[729,551,145],[781,238,169,2,63,0],[949,402,154],[1095,530,194]],
-  star:[1085,200],enemies:[[580,511,67,21,1.12],[990,281,78,12,1.2]],tip:'Посмотри на весь маршрут. Лишнее сердце можно вернуть.'},
- {title:'Маяк созвездий',start:7,goal:35,ops:['+4','×3','−2','÷2','+6','×2'],word:'ISLAND',ru:'остров',letters:'DLSAIN',night:true,
+  star:[1085,200],enemies:[[580,511,67,21,1.12],[990,281,78,12,1.2]]},
+ {title:'Маяк созвездий',night:true,
   pads:[[103,520,204],[311,390,176],[471,204,149,1],[563,553,175,2,53,0],[680,361,162],[848,207,162],[921,528,173],[1100,378,194]],
-  star:[157,211],wind:[[390,588,340]],enemies:[[481,361,94,40,1.15],[845,363,65,102,1.18]],tip:'Подбери код для последнего маяка и доберись до сундука.'}
+  star:[157,211],wind:[[390,588,340]],enemies:[[481,361,94,40,1.15],[845,363,65,102,1.18]]}
 ]
-function calc(v,op){
- const n=Number(op.slice(1))
- const r=op[0]==='+'?v+n:op[0]==='−'?v-n:op[0]==='×'?v*n:v/n
- return r>=0&&r<1000&&Number.isInteger(r)?r:null
-}
-function route(goal,value,tokens,word){
- const items=tokens.filter(t=>!t.used)
- if(goal===value)return []
- if(word){
-   const left=items.slice(),seq=[]
-   for(const c of goal.slice(value.length)){
-     const n=left.findIndex(x=>x.val===c)
-     if(n<0)return null
-     seq.push(left.splice(n,1)[0].i)
-   }
-   return seq
- }
- const q=[{v:value,used:0,actions:[]}]
- for(let j=0;j<q.length;j++){
-   const a=q[j]
-   for(const [i,t] of items.entries()){
-     if(a.used&(1<<i))continue
-     const next=calc(a.v,t.val)
-     if(next===null)continue
-     const actions=[...a.actions,t.i]
-     if(next===goal)return actions
-     q.push({v:next,used:a.used|(1<<i),actions})
-   }
- }
- return null
-}
+
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const approach=(value,target,by)=>Math.abs(value-target)<by?target:value+Math.sign(target-value)*by
+const gemGoal=i=>[3,3,3,4,4,4,5,5][i]
+function baseGame(index,word){
+ return {index,word,l:maps[index],lives:3,star:false,time:0,log:[],hints:0,falls:0,
+         hint:-1,hintTime:0,notice:'',noticeTime:0,flash:0,bonus:0,spawn:0,lastPad:0,docked:false,
+         ready:false,won:false,lost:false,val:0,p:{},introTime:5}
+}
 function makeLevel(index,word){
  const l=maps[index]
  const pads=l.pads.map(([x,y,w,type=0,dx=0,dy=0],i)=>({x,y,w,type,dx,dy,x0:x,y0:y,i}))
- const items=[...(word?l.letters:l.ops)].map((val,i)=>({val,i,used:false,wait:false,blink:0,pad:pads[i+1]}))
+ const items=pads.slice(1,-1).map((pad,i)=>({i,used:false,pad}))
  const foes=(l.enemies||[]).map(([x,y,rx,ry,rate],i)=>({x,y,x0:x,y0:y,rx,ry,rate,stun:0,i}))
- const goal=word?l.word:l.goal
- const val=word?'':l.start
- const g={index,word,l,pads,foes,items,goal,val,lives:3,star:false,time:0,log:[],rewinds:0,hints:0,falls:0,misses:0,
-   hint:-1,hintTime:0,notice:'',noticeTime:0,flash:0,spawn:0,lastPad:0,docked:false,ready:false,sol:route(goal,val,items,word),exit:pads.at(-1),
-   p:{},pickFx:[],won:false,bonus:0,introTime:5,sky:0}
- resetHero(g)
- return g
+ const state={...baseGame(index,word),pads,items,foes,goal:gemGoal(index),exit:pads.at(-1)}
+ resetHero(state)
+ return state
 }
 function resetHero(g,island=g.spawn){
  const s=g.pads[island]
@@ -576,52 +629,25 @@ const loc=t=>({x:t.pad.x,y:t.pad.y-61})
 function point(g,message,duration=2){
  g.notice=message;g.noticeTime=duration
 }
-function charge(g){
- g.ready=g.val===g.goal
- g.sol=route(g.goal,g.val,g.items,g.word)
- g.hint=-1;g.hintTime=0
-}
+
 function collect(g,t){
- const pos=loc(t),prev=g.val
- const v=g.word?g.val+t.val:calc(g.val,t.val)
- if(g.word&&!g.goal.startsWith(v)){
-   t.wait=true;t.blink=.44;g.misses++
-   point(g,'Другая буква! Перепрыгни через эту.',1.4)
-   emit(g,'reject',pos,t.val)
-   return
- }
- if(v===null){
-   t.wait=true;t.blink=.44;g.misses++
-   point(g,t.val[0]==='÷'?'Нужно деление без остатка':'Результат не может быть меньше нуля')
-   emit(g,'reject',pos,t.val);return
- }
- t.used=true;g.val=v
- g.log.push({id:t.i,before:prev,after:v,op:t.val})
- g.introTime=0
- charge(g)
- emit(g,'pick',pos,g.word?t.val:prev+' '+t.val[0]+' '+t.val.slice(1)+' = '+v)
+ if(g.ready||t.used)return
+ t.used=true
+ g.log.push(t.i);g.val=g.log.length;g.introTime=0;g.hint=-1;g.hintTime=0
+ g.ready=g.val===g.goal
+ emit(g,'pick',loc(t),'')
  if(g.ready){
-    point(g,'Портал открыт! Прыгай в него.',2.8)
+    point(g,'Портал открыт! Прыгни в него.',3)
     emit(g,'open',{x:g.exit.x,y:g.exit.y-72},'')
- }else if(!g.sol)point(g,'Тупик. Верни последнее сердце кнопкой ↶',5)
- else if(!g.word&&g.val>g.goal)point(g,'Перелёт! Теперь можно уменьшить число.',2)
- else{g.notice='';g.noticeTime=0}
-}
-function rewind(g){
- if(!g.log.length||g.won)return false
- const last=g.log.pop(),t=g.items[last.id],pos=loc(t)
- t.used=false
- t.wait=Math.hypot(pos.x-g.p.x,pos.y-(g.p.y-34))<66
- g.val=last.before;g.rewinds++
- charge(g);emit(g,'undo',pos,'')
- point(g,g.sol?'Сердце вернулось на остров':'Верни ещё одно сердце ↶',1.8)
- return true
+ }else{g.notice='';g.noticeTime=0}
 }
 function guide(g){
- if(g.ready){point(g,'Войди в светящийся портал');g.hint=-2;g.hintTime=4;return}
- if(!g.sol){point(g,'Верни последнее сердце ↶',3);return}
- g.hint=g.sol[0];g.hintTime=4;g.hints++
- point(g,g.word?'Следующая буква — '+g.items[g.hint].val:'Поймай сердце '+g.items[g.hint].val,2.3)
+ if(g.ready){point(g,'Прыгни в светящийся портал справа',2.5);g.hint=-2;g.hintTime=4;return}
+ const active=g.items.filter(t=>!t.used)
+ const distance=t=>Math.hypot(t.pad.x-g.p.x,(t.pad.y-g.p.y)*1.25)
+ active.sort((a,b)=>distance(a)-distance(b))
+ g.hint=active[0].i;g.hintTime=4;g.hints++
+ point(g,'Лети к отмеченному кристаллу',2.3)
 }
 function damage(g,fall){
  if(g.p.shield>0&&!fall)return
@@ -720,9 +746,7 @@ function tick(g,dt,control){
  }
  for(const t of g.items){
     if(t.used||g.ready)continue
-    t.blink=Math.max(0,t.blink-dt)
     const a=loc(t),d=Math.hypot(a.x-p.x,a.y-p.y+38)
-    if(t.wait){if(d>65)t.wait=false;continue}
     if(d<46)collect(g,t)
  }
  if(g.ready&&Math.abs(p.x-g.exit.x)<54&&p.y<=g.exit.y+16&&p.y>=g.exit.y-98){
@@ -734,15 +758,6 @@ function tick(g,dt,control){
 // All content and the learning log live in this tab. The school is never contacted.
 const flightSchool=(()=>{
  const dice=(a,b)=>a+Math.floor(Math.random()*(b-a+1))
- function shuffled(list){
-   const out=list.slice()
-   for(let i=out.length-1;i>0;i--){
-      const n=dice(0,i)
-      ;[out[i],out[n]]=[out[n],out[i]]
-   }
-   if(out.length>1&&out.every((x,i)=>x===list[i]))out.push(out.shift())
-   return out
- }
  const countForm=(n,single,few,many)=>n+' '+([11,12,13,14].includes(n%100)?many:n%10===1?single:[2,3,4].includes(n%10)?few:many)
  function mathTask(grade,unit){
    const small=grade===0
@@ -753,11 +768,11 @@ const flightSchool=(()=>{
      switch(unit%8){
        case 0:
          return task('Обратный ход','Какое число было в начале?',`(□ + ${x}) × ${z} = ${(y+x)*z}`,y,
-            'Отменяй действия с конца. Например, если (число + 2) × 3 = 18, то 18 ÷ 3 − 2 = 4.',
+            'Раздели результат на множитель за скобками. Вычти из полученного числа известное слагаемое.',
             `Сначала отмени умножение. ${(y+x)*z} ÷ ${z} = ${y+x}. Теперь ${y+x} − ${x} = ${y}.`)
        case 1:
          return task('Порядок действий','Вычисли значение выражения.',`${a} + ${x} × ${y} = □`,a+n,
-            'Без скобок сначала выполняй умножение. Например, 5 + 2 × 4 = 5 + 8 = 13.',
+            'Здесь нет скобок. Сначала найди произведение двух чисел справа, затем прибавь к нему число слева.',
             `Сначала ${x} × ${y} = ${n}. Затем ${a} + ${n} = ${a+n}.`)
        case 2:
          return task('Два действия','Какое число спрятано в окошке?',`${n+z} − □ × ${x} = ${z}`,y,
@@ -765,11 +780,11 @@ const flightSchool=(()=>{
             `Вычли ${n+z} − ${z} = ${n}. Чтобы найти множитель, раздели ${n} на ${x}. Получится ${y}.`)
        case 3:
          return task('Скобки','Вычисли и проверь порядок действий.',`(${x+y} − ${y}) × ${z} = □`,x*z,
-            'Действие в скобках идёт первым. Например, (9 − 3) × 4 = 6 × 4 = 24.',
+            'Сначала найди разность в скобках. Умножь её на число, которое стоит после скобок.',
             `В скобках ${x+y} − ${y} = ${x}. После этого ${x} × ${z} = ${x*z}.`)
        case 4:
          return task('Деление и сумма','Какое число разделили?',`□ ÷ ${x} + ${z} = ${y+z}`,n,
-            'Сначала отмени прибавление, потом деление. Например, если число ÷ 3 + 4 = 9, то (9 − 4) × 3 = 15.',
+            'Из числа справа от знака равенства вычти то, что прибавили. Остаток умножь на делитель.',
             `До прибавления было ${y+z} − ${z} = ${y}. Разделили ${y} × ${x} = ${n}.`)
        case 5:
          return task('Обратный ход','На какое число разделили сумму?',`(${n-z} + ${z}) ÷ □ = ${x}`,y,
@@ -787,27 +802,27 @@ const flightSchool=(()=>{
    }
    switch(unit%8){
      case 0:
-       return task('Часть и целое','Сколько нужно прибавить?',`${a} + □ = ${v}`,b,
-        'Вычти известную часть из целого. Например, в равенстве 5 + □ = 12 пропущено число 12 − 5 = 7.',
-        `Целое равно ${v}. Если вычесть известную часть ${a}, останется ${v} − ${a} = ${b}.`)
+       return task('Сложение','Сколько получится?',`${a} + ${b} = □`,v,
+        small?'Сначала дополни первое число до десяти, если это возможно. Затем прибавь остаток.':'Сначала прибавь десятки второго числа, затем единицы.',
+        small?(v>10?`До 10 не хватает ${10-a}. От второго числа остаётся ${v-10}. Всего ${v}.`:`Начни с ${a} и отсчитай ещё ${b}. Получится ${v}.`):`Прибавь десятки. ${a} + ${b-b%10} = ${v-b%10}. Затем единицы. ${v-b%10} + ${b%10} = ${v}.`)
      case 1:
        return task('Начальное число','До старта сняли часть груза. Сколько ящиков было сначала?',`□ − ${a} = ${b}`,v,
         'Верни то, что сняли. К остатку прибавь число снятых ящиков.',
         `Сняли ${a}, осталось ${b}. Сначала было ${b} + ${a} = ${v}.`)
      case 2:
        if(!small)return task('Равные группы','Найди пропущенный множитель.',`${x} × □ = ${n}`,y,
-         'Раздели результат на известный множитель. Например, 4 × □ = 20, значит, 20 ÷ 4 = 5.',
+         'Раздели число справа от знака равенства на известный множитель. Проверь результат умножением.',
          `Раздели ${n} на ${x}. Получится ${y}. Проверь умножением. ${x} × ${y} = ${n}.`)
        return task('Переход через десяток','Дополни первое число до 10 и прибавь остаток.',`${x} + ${10-x+z} = □`,10+z,
-         'Например, 7 + 5 удобно разбить на 7 + 3 + 2.',
+         'Узнай, сколько не хватает до десяти. Возьми эту часть из второго числа. К десяти прибавь то, что осталось.',
          `До 10 не хватает ${10-x}. Остаётся прибавить ${z}. Ответ равен ${10+z}.`)
      case 3:
        return task('Разность','Какое число вычли?',`${v} − □ = ${b}`,a,
-         'Вычти то, что осталось, из того, что было. Например, из 13 осталось 5, значит, вычли 8.',
+         'Из первого числа вычти то, что осталось. Для проверки прибавь свой ответ к остатку.',
          `Было ${v}, осталось ${b}. Вычли ${v} − ${b} = ${a}.`)
      case 4:
        if(!small)return task('Делитель','На какое число разделили?',`${n} ÷ □ = ${x}`,y,
-         'Раздели первое число на ответ. Например, если 18 ÷ □ = 3, то делитель равен 18 ÷ 3 = 6.',
+         'Раздели первое число на результат деления. Для проверки перемножь свой ответ и число справа от знака равенства.',
          `Делитель равен ${n} ÷ ${x} = ${y}. Проверка умножением даёт ${x} × ${y} = ${n}.`)
        return task('Обратный ход','После прибавления получилось 20. С чего начали?',`□ + ${10+x} = 20`,10-x,
         'Вычти известное слагаемое из 20.',`Вернись назад от 20 на ${10+x}. Получится ${10-x}.`)
@@ -827,120 +842,123 @@ const flightSchool=(()=>{
    }
  }
 
- // Each lesson shares vocabulary with the route. Sentence chunks preserve one natural answer.
+ // The three writing tracks share eight themes with the flying adventure.
  const lessons=[
   {name:'Небо',
    words:[['sky','небо','Birds are flying across the ___.','В конце слова буква y передаёт звук [aɪ].'],
           ['blue','синий','The sky is ___ today.','В конце blue пишется сочетание ue.'],
           ['fly','летать','How high can a bird ___?','В fly и sky одинаковый звук в конце и одинаковая последняя буква.']],
-   lines:[['Небо сегодня чистое.','The sky|is|clear|today.','В английском предложении перед признаком нужен глагол. The sky можно заменить на it, поэтому выбираем is.'],
-          ['Посмотри на небо!','Look|at|the|sky!','Когда мы направляем взгляд на предмет, после look ставим at.'],
-          ['В небе есть птица.','There|is|a bird|in the sky.','Чтобы сказать, что где-то есть один предмет, начни с There is.']],
-   grammar:[['The sky ___ clear yesterday.','was|were|is|are','Вчера небо было чистым.','Yesterday указывает на прошлое. Для одного предмета нужна форма was.'],
-            ['Two birds ___ flying across the sky now.','are|is|am|be','Сейчас две птицы летят по небу.','Two birds можно заменить на they. Для действия в этот момент нужна конструкция are + глагол с -ing.'],
-            ['Look ___ the sky! Can you see the plane?','at|on|to|with','Посмотри на небо! Видишь самолёт?','Look at означает «смотреть на». Сравни с look for, когда что-то ищут.']]},
+   grammar:[['The sky ___ clear yesterday.','was','Вчера небо было чистым.','Yesterday указывает на прошлое. Для одного предмета нужна форма was.'],
+            ['Two birds ___ flying across the sky now.','are','Сейчас две птицы летят по небу.','Two birds можно заменить на they. Для действия в этот момент нужна конструкция are + глагол с -ing.'],
+            ['Look ___ the sky! Can you see the plane?','at','Посмотри на небо! Видишь самолёт?','Look at означает «смотреть на». Сравни с look for, когда что-то ищут.']]},
   {name:'Кот-пилот',
    words:[['cat','кот','Our ___ has whiskers.','В начале cat звук [k] записывается буквой c.'],
           ['paw','лапа','The cat puts one ___ on the map.','Слово заканчивается на aw, как draw.'],
           ['tail','хвост','The cat has a long ___.','Сочетание ai здесь звучит так же, как в rain.']],
-   lines:[['У моего кота зелёные глаза.','My cat|has|green|eyes.','My cat можно заменить на it. В настоящем времени it сочетается с has.'],
-          ['Твой кот умеет прыгать?','Can|your cat|jump?','В вопросе с can на первое место выходит сам can. Дальше идут подлежащее и глагол.'],
-          ['Этот кот не любит дождь.','This cat|does|not|like|rain.','После does not используй начальную форму глагола без -s.']],
-   grammar:[['Our cat ___ over the fence every morning.','jumps|jump|jumping|is jump','Наш кот каждое утро перепрыгивает забор.','Every morning обозначает привычку. С our cat в Present Simple к jump прибавляется -s.'],
-            ['Does your cat ___ milk?','like|likes|liking|liked','Твой кот любит молоко?','Окончание третьего лица уже есть в does. После него используй like.'],
-            ['Our cat is sleeping. Please do not wake ___ up.','it|its|they|we','Наш кот спит. Пожалуйста, не буди его.','После wake нужно дополнение. It заменяет упомянутого кота, а its означает принадлежность.']]},
+   grammar:[['Our cat ___ over the fence every morning.','jumps','Наш кот каждое утро перепрыгивает забор.','Every morning обозначает привычку. С our cat в Present Simple к jump прибавляется -s.'],
+            ['Does your cat ___ milk?','like','Твой кот любит молоко?','Окончание третьего лица уже есть в does. После него используй like.'],
+            ['Our cat is sleeping. Please do not wake ___ up.','it','Наш кот спит. Пожалуйста, не буди его.','После wake нужно дополнение. It заменяет упомянутого кота, а its означает принадлежность.']]},
   {name:'Ветер',
    words:[['wind','ветер','The ___ moves the clouds.','В значении «ветер» гласная в wind произносится как в sit.'],
           ['gust','порыв','A sudden ___ of wind shook the plane.','Один короткий порыв ветра по-английски a gust of wind.'],
           ['kite','воздушный змей','My ___ flies high in the wind.','Последняя e не читается. Буква i звучит как в bike.']],
-   lines:[['Сегодня очень ветрено.','It|is|very|windy today.','О погоде говорят с it. К wind прибавляется -y, и получается признак windy.'],
-          ['Ветер открыл дверь.','The wind|opened|the|door.','К правильному глаголу open в прошедшем времени прибавляем -ed.'],
-          ['Мы можем запустить воздушного змея.','We|can|fly|a kite.','После can идёт глагол без to. Fly a kite означает «запускать воздушного змея».']],
-   grammar:[['It is much ___ today than it was yesterday.','windier|windy|windiest|wind','Сегодня намного ветренее, чем вчера.','Than подсказывает сравнение. В windy меняем y на i и прибавляем -er.'],
-            ['The wind was blowing when the pilot ___ the door.','closed|closes|closing|has close','Ветер дул, когда пилот закрыл дверь.','Was blowing описывает фон. Короткое завершённое действие на этом фоне выражаем Past Simple.'],
-            ['There is not ___ wind today.','much|many|a few|several','Сегодня почти нет ветра.','Здесь wind обозначает явление без подсчёта отдельных предметов. В отрицании подходит much.']]},
+   grammar:[['It is much ___ today than it was yesterday.','windier','Сегодня намного ветренее, чем вчера.','Than подсказывает сравнение. В windy меняем y на i и прибавляем -er.'],
+            ['The wind was blowing when the pilot ___ the door.','closed','Ветер дул, когда пилот закрыл дверь.','Was blowing описывает фон. Короткое завершённое действие на этом фоне выражаем Past Simple.'],
+            ['There is not ___ wind today.','much','Сегодня почти нет ветра.','Здесь wind обозначает явление без подсчёта отдельных предметов. В отрицании подходит much.']]},
   {name:'Звёзды',
    words:[['star','звезда','One bright ___ shines above us.','В начале слова две согласные подряд, st.'],
           ['night','ночь','We can see the stars at ___.','В night сочетание igh обозначает звук [aɪ].'],
           ['bright','яркий','What a ___ star!','В bright и night одинаковое окончание на -ight.']],
-   lines:[['Я вижу яркую звезду.','I|can see|a bright|star.','У одной звезды есть артикль a. Он ставится перед прилагательным bright.'],
-          ['Сколько звёзд ты видишь?','How many|stars|can|you see?','После how many нужен предмет во множественном числе. В вопросе can идёт перед you.'],
-          ['Ночью звёзды ярко сияют.','The stars|shine brightly|at night.','Brightly отвечает на вопрос «как?», а выражение at night указывает время.']],
-   grammar:[['How ___ stars are on the flag?','many|much|long|often','Сколько звёзд на флаге?','Отдельные звёзды можно посчитать. Для вопроса об их количестве нужно how many.'],
-            ['That is ___ brightest star in the sky.','the|a|an|some','Это самая яркая звезда на небе.','Brightest выделяет один предмет среди остальных. Перед превосходной степенью здесь ставим the.'],
-            ['Last night we ___ a shooting star.','saw|see|seen|seeing','Прошлой ночью мы видели падающую звезду.','Last night задаёт завершённое прошлое. Вторая форма неправильного глагола see — saw.']]},
+   grammar:[['How ___ stars are on the flag?','many','Сколько звёзд на флаге?','Отдельные звёзды можно посчитать. Для вопроса об их количестве нужно how many.'],
+            ['That is ___ brightest star in the sky.','the','Это самая яркая звезда на небе.','Brightest выделяет один предмет среди остальных. Перед превосходной степенью здесь ставим the.'],
+            ['Last night we ___ a shooting star.','saw','Прошлой ночью мы видели падающую звезду.','Last night задаёт завершённое прошлое. Вторая форма неправильного глагола see — saw.']]},
   {name:'Луна',
    words:[['moon','луна','A full ___ lit up the path.','В середине moon две одинаковые гласные oo.'],
           ['light','свет','There is a bright ___ in the window.','В light буквы gh не произносятся, как и в night.'],
           ['round','круглый','The full moon looks ___.','Сочетание ou произносится как в sound.']],
-   lines:[['Луна отражает солнечный свет.','The moon|reflects|sunlight.','Луна одна. Поэтому в Present Simple в конце reflects есть -s.'],
-          ['Ты когда-нибудь видел полную луну?','Have|you|ever seen|a full moon?','Для вопроса об опыте используй have, затем подлежащее и ever с третьей формой глагола.'],
-          ['Вчера луна была видна.','The moon|was|visible|yesterday.','Yesterday отправляет нас в прошлое. С the moon глагол be принимает форму was.']],
-   grammar:[['Have you ever ___ the moon through a telescope?','seen|saw|see|seeing','Ты когда-нибудь видел луну в телескоп?','После have в Present Perfect нужна третья форма. У see это seen.'],
-            ['___ moon goes around Earth.','The|An|These|Those','Луна обращается вокруг Земли.','Когда говорим о нашей Луне, собеседникам понятно, о каком объекте речь. Используем the.'],
-            ['The moon ___ not produce its own light.','does|do|is|has','Луна не излучает собственный видимый свет.','Для отрицания с глаголом produce и подлежащим в единственном числе используем does not.']]},
+   grammar:[['Have you ever ___ the moon through a telescope?','seen','Ты когда-нибудь видел луну в телескоп?','После have в Present Perfect нужна третья форма. У see это seen.'],
+            ['___ moon goes around Earth.','The','Луна обращается вокруг Земли.','Когда говорим о нашей Луне, собеседникам понятно, о каком объекте речь. Используем the.'],
+            ['The moon ___ not produce its own light.','does','Луна не излучает собственный видимый свет.','Для отрицания с глаголом produce и подлежащим в единственном числе используем does not.']]},
   {name:'Облака',
    words:[['cloud','облако','A dark ___ is hiding the sun.','В cloud сочетание ou звучит как в loud.'],
           ['rain','дождь','The ___ is falling on the roof.','В середине rain гласные идут в порядке ai.'],
           ['storm','буря','A ___ is coming. We can hear thunder.','Бурю или грозу по-английски называют storm. Слово начинается с st.']],
-   lines:[['Над морем много облаков.','There|are|many clouds|above the sea.','Clouds стоит во множественном числе. Поэтому выбираем There are.'],
-          ['Кажется, скоро пойдёт дождь.','It|looks like|it is going|to rain.','Конструкция be going to подходит для прогноза по видимым признакам.'],
-          ['Когда мы взлетели, шёл дождь.','It|was raining|when|we took off.','Was raining передаёт длительный фон. Took off обозначает момент взлёта.']],
-   grammar:[['Look at those clouds! It is going ___ rain.','to|for|at|by','Посмотри на эти облака! Сейчас пойдёт дождь.','В конструкции be going to перед глаголом нужен элемент to.'],
-            ['There ___ two dark clouds above us now.','are|is|am|was','Сейчас над нами два тёмных облака.','После there форма глагола зависит от количества. Для two clouds нужно are.'],
-            ['If it ___ tomorrow, we will stay inside.','rains|will rain|raining|rain','Если завтра пойдёт дождь, мы останемся дома.','После if в реальном условии о будущем ставим Present Simple. С it получится rains.']]},
+   grammar:[['Look at those clouds! It is going ___ rain.','to','Посмотри на эти облака! Сейчас пойдёт дождь.','В конструкции be going to перед глаголом нужен элемент to.'],
+            ['There ___ two dark clouds above us now.','are','Сейчас над нами два тёмных облака.','После there форма глагола зависит от количества. Для two clouds нужно are.'],
+            ['If it ___ tomorrow, we will stay inside.','rains','Если завтра пойдёт дождь, мы останемся дома.','После if в реальном условии о будущем ставим Present Simple. С it получится rains.']]},
   {name:'Сердце',
    words:[['heart','сердце','The pilot drew a red ___.','В heart после h идут две гласные подряд, ea.'],
           ['beat','удар','I can hear every ___ of my heart.','В beat гласные ea звучат как в sea.'],
           ['brave','храбрый','The ___ pilot flew through the storm.','В brave последняя e не читается, а буква a звучит как в name.']],
-   lines:[['Я выучил стихотворение наизусть.','I|learned|the poem|by heart.','By heart означает «наизусть». Здесь не надо переводить каждое слово отдельно.'],
-          ['Моё сердце бьётся быстрее.','My heart|is|beating|faster.','Is beating описывает то, что происходит сейчас. Faster передаёт сравнение.'],
-          ['Не падай духом!','Do|not|lose|heart!','Lose heart означает «падать духом». Отрицательный призыв начинается с do not.']],
-   grammar:[['I know this song ___ heart.','by|with|on|in','Я знаю эту песню наизусть.','By heart — устойчивое выражение. Предлог в нём всегда by.'],
-            ['His heart started ___ faster as he climbed.','beating|beats|beat|beaten','Когда он поднимался, его сердце стало биться быстрее.','После started можно поставить форму с -ing или to с глаголом. Здесь из этих двух моделей дана только beating.'],
-            ['The pilot was brave ___ to try again.','enough|too|very|so','Пилот был достаточно смел, чтобы попробовать снова.','Enough в значении «достаточно» ставится после прилагательного. Сравни с too, которое ставится перед ним.']]},
+   grammar:[['I know this song ___ heart.','by','Я знаю эту песню наизусть.','By heart — устойчивое выражение. Предлог в нём всегда by.'],
+            ['His heart started ___ faster as he climbed.','beating','Когда он поднимался, его сердце стало биться быстрее.','После started возможны обе формы глагола. Например, started beating или started to beat.'],
+            ['The pilot was brave ___ to try again.','enough','Пилот был достаточно смел, чтобы попробовать снова.','Enough в значении «достаточно» ставится после прилагательного. Сравни с too, которое ставится перед ним.']]},
   {name:'Остров',
    words:[['island','остров','The boat sailed around the ___.','В island буква s пишется, но не произносится.'],
           ['beach','пляж','We found shells on the sandy ___.','В конце beach звук [tʃ] обозначается сочетанием ch.'],
           ['shore','берег','The boat reached the ___ before sunset.','Сочетание sh в начале shore передаёт звук [ʃ].']],
-   lines:[['На острове есть маяк.','There|is|a lighthouse|on the island.','Для объекта на острове нужен предлог on. С одним маяком говорим There is.'],
-          ['Мы ещё не добрались до острова.','We|have not|reached|the island yet.','Yet часто стоит в конце отрицания с Present Perfect. После reach предлог не нужен.'],
-          ['Если погода улучшится, мы отплывём.','If the weather|improves,|we|will set sail.','В условии после if используем Present Simple, в основной части — will и глагол.']],
-   grammar:[['We found ___ island on the map.','an|a|these|those','Мы нашли на карте остров.','Island начинается с гласного звука [aɪ]. Перед ним нужен an.'],
-            ['We have lived on this island ___ 2020.','since|for|during|from now','Мы живём на этом острове с 2020 года.','Since указывает точку отсчёта. For обозначает длительность, например for three years.'],
-            ['If we had a boat, we ___ sail to the island.','would|will|are|have','Если бы у нас была лодка, мы бы отправились на остров.','После if стоит Past Simple для воображаемого условия. В основной части ставим would и глагол.']]}
+   grammar:[['We found ___ island on the map.','an','Мы нашли на карте остров.','Island начинается с гласного звука [aɪ]. Перед ним нужен an.'],
+            ['We have lived on this island ___ 2020.','since','Мы живём на этом острове с 2020 года.','Since указывает точку отсчёта. For обозначает длительность, например for three years.'],
+            ['If we had a boat, we ___ sail to the island.','would','Если бы у нас была лодка, мы бы отправились на остров.','После if стоит Past Simple для воображаемого условия. В основной части ставим would и глагол.']]}
  ]
 
+ // Answers are typed. An accepted alternative is listed only where the Russian cue allows it.
  const levels=[['До 20','До 100','Два шага'],['Слова','Фразы','Грамматика']]
- const decoys=[
-  ['are','on','are'],['have','Is','likes'],['wind','open','to fly'],['an','much','bright'],
-  ['reflect','Did','were'],['is','raining','takes off.'],['by mind.','are','loses'],['in the island.','reached to','will improve,']
+ const gaps=[
+   ['Небо сегодня чистое.','The sky ___ clear today.','is','В настоящем времени the sky можно заменить на it. Для it нужна форма is.'],
+   ['Посмотри на небо!','Look ___ the sky!','at','Look at обозначает взгляд на конкретный предмет. Look for означает «искать».'],
+   ['В небе есть птица.','There is ___ bird in the sky.','a','Птицу упоминают впервые. Перед согласным звуком в bird нужен артикль a.'],
+   ['У моего кота зелёные глаза.','My cat ___ green eyes.','has','My cat можно заменить на it. В Present Simple третьему лицу единственного числа нужна форма has.'],
+   ['Твой кот умеет прыгать?','___ your cat jump?','can','Чтобы спросить об умении, поставь Can перед подлежащим.'],
+   ['Этот кот не любит дождь.','This cat does not ___ rain.','like','После does not используется начальная форма глагола, без окончания -s.'],
+   ['Сегодня очень ветрено.','It is very ___ today.','windy','К wind добавь суффикс -y. Получится прилагательное windy.'],
+   ['Ветер открыл дверь.','The wind ___ the door.','opened','Событие уже произошло. К правильному глаголу open добавили -ed.'],
+   ['Мы можем запустить воздушного змея.','We can ___ a kite.','fly','Устойчивое выражение fly a kite означает «запускать воздушного змея». После can не нужно to.','launch'],
+   ['Я вижу яркую звезду.','I can see a ___ star.','bright','Определение ставится перед существительным. Bright star означает «яркая звезда».','shining'],
+   ['Сколько звёзд ты видишь?','How ___ stars can you see?','many','Звёзды можно сосчитать. В таком вопросе перед существительным нужны how many.'],
+   ['Ночью звёзды ярко сияют.','The stars shine brightly ___ night.','at','Чтобы сказать «по ночам», употребляют сочетание at night.'],
+   ['Луна отражает солнечный свет.','The moon ___ sunlight.','reflects','В Present Simple с the moon к глаголу reflect прибавляют -s.'],
+   ['Ты когда-нибудь видел полную луну?','Have you ___ seen a full moon?','ever','Здесь «когда-нибудь» передаёт ever. В этом вопросе оно стоит перед seen.'],
+   ['Вчера луна была видна.','The moon was visible ___.','yesterday','Yesterday указывает на вчерашний день. Поэтому глагол в предложении стоит в прошедшем времени.'],
+   ['Над морем много облаков.','There ___ many clouds above the sea.','are','После there при множественном числе clouds нужна форма are.'],
+   ['Похоже, скоро пойдёт дождь.','It looks like it is going ___ rain.','to','В сочетании be going to перед основным глаголом нужен элемент to.'],
+   ['Когда мы взлетели, шёл дождь.','It was raining when we took ___.','off','Взлететь по-английски — take off. В прошедшем времени получается took off.'],
+   ['Я выучил стихотворение наизусть.','I learned the poem ___ heart.','by','Сочетание by heart означает «наизусть».'],
+   ['Сейчас моё сердце бьётся быстрее.','My heart is ___ faster now.','beating','Для действия в этот момент к beat добавляют -ing. Сердце бьётся — is beating.'],
+   ['Не падай духом!','Do not lose ___!','heart','Lose heart означает «падать духом». В этом выражении артикль не нужен.'],
+   ['На острове есть маяк.','There is a lighthouse ___ the island.','on','Для объекта на поверхности острова используй on the island.'],
+   ['Мы ещё не добрались до острова.','We have not reached the island ___.','yet','Yet в конце отрицательного предложения с Present Perfect переводится как «ещё не».'],
+   ['Если погода улучшится, мы отплывём.','If the weather ___, we will set sail.','improves','Для условия с if используй Present Simple. С the weather у глагола improve появляется -s.','gets better|clears up']
  ]
+ const verbs=['be','be','предлог','jump','like','местоимение','windy','close','much или many','сколько','артикль','see','see','артикль','do','going to','be','rain','предлог','beat','достаточно','артикль','с точки во времени','would, could или will']
+ const normalize=v=>String(v??'').toLowerCase().trim().replace(/\s+/gu,' ').replace(/[.!?,]+$/u,'').trim()
  function enTask(grade,unit){
-   const theme=Math.floor(unit/3),slot=unit%3
-   const lesson=lessons[theme]
-   const base={grade,unit,topic:lesson.name}
+   const theme=Math.floor(unit/3),slot=unit%3,lesson=lessons[theme]
+   let answer,prompt,line,why,alternatives='',guide=''
    if(grade===0){
-     const [word,translation,line,why]=lesson.words[slot]
-     const items=word.toUpperCase().split('')
-     const extras='AEIOULNTRS'.split('').filter(a=>!items.includes(a))
-     const options=shuffled([...items,extras[dice(0,extras.length-1)]])
-     return {...base,type:'letters',prompt:'Составь слово «'+translation+'»',line,answer:items.join(''),options,size:items.length,why,
-      example:`Первая буква — ${items[0]}, последняя — ${items.at(-1)}. Одна буква лишняя.`}
+     const [word,translation,context,note]=lesson.words[slot]
+     answer=word;prompt='Впиши по-английски «'+translation+'»';line=context;why=note
+   }else if(grade===1){
+     ;[prompt,line,answer,why,alternatives='']=gaps[unit]
+   }else{
+     const [context,solution,translation,note]=lesson.grammar[slot]
+     line=context;answer=solution;prompt=translation;why=note
+     if(unit===19){alternatives='to beat';why='После started подходят две формы глагола. Можно сказать started beating и started to beat.'}
+     if(unit===23){alternatives='could|might';why='В воображаемом условии после if ставим Past Simple. В основной части would передаёт следствие, could — возможность, might — предположение.'}
+     if(unit===17)alternatives='is raining'
+     if(unit===6)alternatives='more windy'
+     const base=verbs[unit]
+     guide=/^(be|jump|like|windy|close|see|do|rain|beat)$/.test(base)?'Возьми нужную форму слова «'+base+'».':''
    }
-   if(grade===1){
-     const [prompt,plan,why]=lesson.lines[slot],items=plan.split('|')
-     const options=shuffled([...items,decoys[theme][slot]])
-     return {...base,type:'sentence',prompt,line:'',answer:items.join(' '),options,size:items.length,why,
-        example:`Начни с «${items[0]}». ${why}`}
-   }
-   const [line,values,translation,why]=lesson.grammar[slot]
-   const answers=values.split('|')
-   return {...base,type:'pick',prompt:translation,line,answer:answers[0],options:shuffled(answers),size:1,why,
-     example:why.slice(0,why.indexOf('. ')+1||why.length)}
+   const accepted=[...new Set([answer,...alternatives.split('|')].filter(Boolean).map(normalize))]
+   const count=answer.replace(/\s/g,'').length
+   const clue=count>2?'Начни с «'+answer[0].toUpperCase()+'». ':'' 
+   const example=(guide?guide+' ':'')+clue+'В ответе '+countForm(count,'буква','буквы','букв')+'.'
+   return {grade,unit,topic:lesson.name,type:'text',prompt,line,answer,accepted,why,example}
  }
+
  const per=8*120,max=per*3
- const init=word=>({word,grade:1,fuel:0,right:0,total:0,helped:0,recovered:0,added:0,
+ const init=word=>({word,grade:word?0:1,fuel:0,right:0,total:0,helped:0,recovered:0,added:0,
               count:new Map(),recent:[],due:[],history:[],last:null})
  function newTask(state,index,repeat=null){
    const {word,grade}=state
@@ -958,21 +976,22 @@ const flightSchool=(()=>{
      }
      state.count.set(group,offset)
    }
-   let q
-   for(let j=0;j<7;j++){
-     q=word?enTask(grade,unit):mathTask(grade,unit)
-     if(!repeat||word||repeat.line!==q.line)break
-   }
+   const q=repeat?{...repeat,closed:false}:word?enTask(grade,unit):mathTask(grade,unit)
    const key=grade+'/'+unit
    state.last=key;state.recent=[...state.recent,key].slice(-4)
    return {...q,key,review,attempt:(repeat?.attempt||0)+1}
  }
- const join=(q,indices)=>indices.map(i=>q.options[i]).join(q.type==='sentence'?' ':'')
- const display=(q,value)=>q.type==='number'?q.line.replace('□',value):q.type==='pick'||q.type==='letters'?q.line.replace('___',q.type==='letters'?value.toLowerCase():value):value
+ const display=(q,value)=>{
+    if(q.type==='number')return q.line.replace('□',value)
+    const word=q.line.startsWith('___')?value[0].toUpperCase()+value.slice(1):value
+    return q.line.replace('___',word)
+ }
  function answer(s,q,value,assisted=false){
+    value=String(value??'').trim()
     if(q.closed||q.key!==s.last||q.grade!==s.grade||!value||s.fuel>=max)return null
+    if(q.type==='number'?!/^\d{1,3}$/.test(value):!/^[-a-z' .,!?]{1,35}$/i.test(value)||!/[a-z]/i.test(value))return null
     q.closed=true
-    const correct=value===q.answer
+    const correct=q.type==='number'?String(+value)===q.answer:q.accepted.includes(normalize(value))
     const earned=correct?Math.min(max-s.fuel,per):0
     const credit=Math.ceil((s.fuel+earned)/120)-Math.ceil(s.fuel/120)
     s.fuel+=earned;s.added+=credit;s.total++
@@ -984,13 +1003,13 @@ const flightSchool=(()=>{
        if(assisted)s.helped++
        if(q.review&&!needs)s.recovered++
     }
-    const log={topic:q.topic,prompt:q.prompt,line:q.line,expected:q.answer,example:display(q,q.answer),given:value,
+    const log={topic:q.topic,prompt:q.prompt,line:q.line,expected:q.answer,example:display(q,correct&&q.type==='text'?normalize(value):q.answer),given:value,
        correct,assisted,review:q.review,earned:credit,why:q.why}
     s.history.unshift(log)
     if(s.history.length>60)s.history.pop()
     return log
  }
- return {init,newTask,mathTask,enTask,answer,display,join,levels,per,max}
+ return {init,newTask,mathTask,enTask,answer,display,normalize,levels,per,max}
 })()
 
 
@@ -1006,7 +1025,39 @@ const cuts={
 }
 let vw=0,vh=0,dpr=1,tall=false,cam={x:0,y:0,s:1},skyT=0
 const uiArt={}
+// A faceted crystal is a collectible. Red hearts are reserved for lives.
+function makeGem(){
+ const tile=document.createElement('canvas')
+ tile.width=240;tile.height=248
+ const q=tile.getContext('2d')
+ q.scale(2,2)
+ q.lineJoin='round'
+ function facets(points,stroke='',line=0,fill=''){
+   q.beginPath()
+   for(const [x,y] of points)q.lineTo(x,y)
+   q.closePath()
+   if(stroke){q.lineWidth=line;q.strokeStyle=stroke;q.stroke()}
+   if(fill){q.fillStyle=fill;q.fill()}
+ }
+ const a=[60,8],b=[94,24],d=[109,54],e=[60,116],f=[11,54],h=[26,24]
+ const hull=[a,b,d,e,f,h],l=[38,47],r=[82,47],tip=[60,28],center=[60,67]
+ facets(hull,'#153775',13)
+ facets(hull,'#f6ffff',9)
+ facets(hull,'#1673c7',4,'#0bcdfb')
+ const parts=[
+  [[a,b,tip],'#4ceafc'],[[a,tip,h],'#e4ffff'],[[h,tip,l],'#b1ffff'],[[h,l,f],'#4dfcec'],
+  [[b,d,r],'#0099f6'],[[b,r,tip],'#12dafa'],[[f,l,e],'#0495f3'],[[r,d,e],'#0c45bf'],
+  [[l,tip,r,center],'#3ef4fe'],[[l,center,e],'#02d5ef'],[[center,r,e],'#027ee6'],
+  [[f,h,[32,28]],'#fff'],[[e,[36,88],l],'#16edff'],[[b,[98,38],tip],'#a4fcff']
+ ]
+ for(const [path,fill] of parts)facets(path,'#007ad226',.8,fill)
+ for(const [x,y,r] of [[38,30,16],[82,50,7],[59,78,4]]){
+    facets([[x-r,y],[x-r*.17,y-r*.17],[x,y-r],[x+r*.17,y-r*.17],[x+r,y],[x+r*.17,y+r*.17],[x,y+r],[x-r*.17,y+r*.17]],'',0,'#fff')
+ }
+ tiles.gem=tile;uiArt.gem=tile.toDataURL()
+}
 async function loadArt(){
+ makeGem()
  await Promise.all(Object.entries(sources).map(async([name,src])=>{
     const im=new Image()
     im.src=src;await im.decode();bitmaps[name]=im
@@ -1153,11 +1204,11 @@ function cover(){
     c.lineWidth=k*(2+i%3);c.lineCap='round';c.strokeStyle='#fffdff8a';c.stroke()
  }
  c.shadowColor='#11366966';c.shadowOffsetY=9*k;c.shadowBlur=12*k;draw('flight',0,0,w);c.restore()
- const hearts=tall?[[.44,-.255,.146],[.62,-.118,.204],[.52,.119,.154]]:[[.333,-.324,.13],[.544,-.066,.145],[.56,.174,.177]]
- for(const [i,[x,y,sz]] of hearts.entries()){
+ const crystals=tall?[[.44,-.255,.146],[.62,-.118,.204],[.52,.119,.154]]:[[.333,-.324,.13],[.544,-.066,.145],[.56,.174,.177]]
+ for(const [i,[x,y,sz]] of crystals.entries()){
     const a=cx+x*w,b=cy+y*w+5*k*sin(t*2+i)
     halo(a,b,w*sz*.88,'#fff6cdef')
-    art('ruby',a,b,w*sz,[-.22,.16,-.18][i]+sin(t*1.4+i)*.04)
+    art('gem',a,b,w*sz,[-.22,.16,-.18][i]+sin(t*1.4+i)*.04)
     glint(a-w*sz*.23,b-w*sz*.27,w*sz*(.14+.13*Math.cos(i*2+t*3)))
  }
  for(let j=0;j<16;j++){
@@ -1216,22 +1267,21 @@ function paintGate(state,t){
  }
 }
 function token(g,t,tm){
- if(t.used)return
- const p=loc(t),x=p.x+sin(t.blink*52)*t.blink*9,y=p.y+4*sin(tm*2+t.i)
+ if(t.used||g.ready)return
+ const p=loc(t),x=p.x,y=p.y+(reduced?0:6*sin(tm*2.4+t.i))
  const hinted=g.hintTime>0&&g.hint===t.i
- const alpha=g.ready?.32:t.wait?.51:1
- c.save();c.globalAlpha=alpha
+ c.save()
+ halo(x,y,hinted?89:56,hinted?'#fff48a':'#c5fffff5')
  if(hinted){
-    halo(x,y,81,'#fff6bd')
-    c.strokeStyle='#fffad2';c.lineWidth=4
-    c.beginPath();c.arc(x,y,46+3*sin(tm*5),0,two);c.stroke()
-    label('↓',x,y-72+sin(tm*5)*6,39,'#ffeb51','#123363',900,6)
+    c.strokeStyle='#ffdf54';c.lineWidth=4
+    c.beginPath();c.arc(x,y,43+3*sin(tm*5),0,two);c.stroke()
+    label('↓',x,y-68+sin(tm*5)*5,39,'#fffb79','#12477c',900,6)
  }
- c.shadowColor='#41122b80';c.shadowBlur=5;c.shadowOffsetY=4
- draw('ruby',x,y,83,70);c.shadowColor='transparent'
- const s=t.val,size=g.word?31:s.length>2?21:26
- label(s,x,y-2,size,'#fffdf1','#650a22',900,4)
- glint(x-24,y-18,6+5*sin(tm*3.4+t.i*2.6),.93)
+ c.shadowColor='#063f8180';c.shadowBlur=6;c.shadowOffsetY=5
+ art('gem',x,y,65,.08*sin(tm*2+t.i))
+ c.shadowColor='transparent'
+ glint(x-13,y-17,7+5*sin(tm*3.4+t.i*2.6),.98)
+ glint(x+22,y+5,4+3*sin(tm*4.1+t.i*2.6),.94)
  c.restore()
 }
 function player(state,t){
@@ -1265,7 +1315,7 @@ function marker(state){
  for(const t of state.items){
     if(t.used||state.ready)continue
     const cx=x0+t.pad.x*d
-    disk(cx,y,4.8,state.hintTime&&state.hint===t.i?'#ffea65':'#eb3559')
+    disk(cx,y,4.8,state.hintTime&&state.hint===t.i?'#ffea65':'#3ff2ff')
  }
  disk(x0+state.exit.x*d,y,5.5,state.ready?'#72ffe9':'#83bbd8')
  const xx=x0+state.p.x*d
@@ -1385,16 +1435,14 @@ function flyOn(){
 function readQuestion(retry=null){
    const s=energyOf()
    const q=flightSchool.newTask(s,g.index,retry)
-   Object.assign(dock,{q,picks:[],num:'',help:q.attempt>=3,sawHelp:false,marked:null})
+   Object.assign(dock,{q,entry:'',help:q.attempt>=3,sawHelp:false,marked:null})
    powerPanel()
 }
-function given(){
-   if(!dock)return ''
-   const {q,picks,num}=dock
-   return q.type==='number'?num:flightSchool.join(q,picks)
-}
+function given(){return dock?.entry.trim()||''}
 function taskReady(){
-   return dock.q.type==='number'?!!dock.num:dock.picks.length===dock.q.size
+ const value=given()
+ if(dock.q.type==='number')return /^\d{1,3}$/.test(value)
+ return /^[-a-z' .,!?]{1,35}$/i.test(value)&&/[a-z]/i.test(value)
 }
 function fuelHeader(s,mode){
    const title=dock?.marked?(dock.marked.correct?'Есть энергия!':'Разберём ошибку'):
@@ -1403,68 +1451,61 @@ function fuelHeader(s,mode){
    return '<div class="machine">'+pic('flight')+'<h2 id="panelTitle">'+title+'</h2>'+charge+'</div>'
 }
 function questionArea(q){
-   const explain=q.type==='letters'?'Собери слово · 1 лишняя буква':
-          q.type==='sentence'?'Собери фразу · 1 лишняя часть':
-          q.type==='pick'?'Вставь пропуск':'Введи число'
-   const stem=q.type==='number'?q.line.replace('□','<output id="typed" aria-label="Ответ">?</output>'):q.line.replace('___','<strong class="gap">___</strong>')
-   let widget=''
-   if(q.type==='number'){
-     widget='<div class="numbers" role="group" aria-label="Цифры">'+Array.from('1234567890',d=>button('digit',d,null,'nKey')).join('')+'</div>'
-   }else{
-      const opt=q.options.map((t,i)=>'<button class="piece" data-do="piece" data-i="'+i+'" lang="en">'+
-        (q.type==='pick'?'<small>'+(i+1)+'</small>':'')+'<span>'+t+'</span></button>').join('')
-      widget=(q.type==='pick'?'':'<output class="builtAnswer" id="typed" lang="en" aria-label="Ответ"></output>')+
-         '<div class="parts '+q.type+'" role="group" aria-label="Варианты">'+opt+'</div>'
-   }
-   const back=q.type==='pick'?'':'<button class="undoEntry" data-do="rub" title="Стереть (Backspace)" aria-label="Стереть последний символ или слово">'+icon('erase')+'</button>'
-   return '<section class="study"><div class="caseTitle">'+(q.review?'Повторение':q.topic)+'<span>·</span>'+explain+'</div><p class="taskPrompt">'+q.prompt+'</p>'+
-      (stem?'<div class="stem'+(q.type==='number'?' equation':'')+'"'+(q.type==='number'?'':' lang="en"')+'>'+stem+'</div>':'')+widget+
-      '<div class="responses">'+back+button('powerCheck','Проверить',null,'gold')+'</div>'+
+   const number=q.type==='number'
+   const detail=number?'Введи число':q.grade===0?'Впиши слово':q.grade===1?'Дополни фразу':'Заполни пропуск'
+   const input='<input id="typed" name="answer" type="text" placeholder="'+(number?'?':'Ответ на английском')+'" aria-label="'+(number?'Введи число':'Введи ответ по-английски')+'" '+(number?'inputmode="none" maxlength="3" pattern="[0-9]*"':'inputmode="text" lang="en" maxlength="35"')+' enterkeyhint="done" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">'
+   const stem=number?q.line.replace('□',input):q.line.replace('___','<strong class="gap">___</strong>')
+   const widget=number?'<div class="numbers" role="group" aria-label="Цифры">'+Array.from('1234567890',d=>button('digit',d,null,'nKey')).join('')+'</div>':
+      '<div class="manual">'+input+'<div id="langTip" role="status" hidden>Переключи клавиатуру на английский.</div></div>'
+   const erase='<button class="undoEntry" data-do="rub" title="Стереть" aria-label="Стереть последний символ">'+icon('erase')+'</button>'
+   return '<section class="study '+(number?'calculation':'writing')+'"><div class="caseTitle">'+(q.review?'Повторение':q.topic)+'<span>·</span>'+detail+'</div><p class="taskPrompt">'+q.prompt+'</p>'+
+      '<div class="stem'+(number?' equation':'')+'"'+(number?'':' lang="en"')+'>'+stem+'</div>'+widget+
+      '<div class="responses">'+(number?erase:'')+button('powerCheck','Проверить',null,'gold')+'</div>'+
       '<button class="hintLink" data-do="powerHint" aria-expanded="'+dock.help+'">'+icon('hint')+(dock.help?'Скрыть подсказку':'Как решить?')+'</button>'+
       '<div class="lessonTip" role="status" '+(dock.help?'':'hidden')+'>'+q.example+'</div></section>'
 }
-function paintAnswer(focus=false){
-   const q=dock.q,typed=$('typed')
-   if(q.type==='letters'||q.type==='sentence'){
-      const howMany=q.size-dock.picks.length
-      if(q.type==='letters')typed.textContent=given()+'·'.repeat(howMany)
-      else{
-         typed.textContent=given()
-         if(howMany)typed.append(Object.assign(document.createElement('span'),{textContent:'  '+Array(howMany).fill('___').join(' ')}))
-      }
-   }else if(typed)typed.textContent=given()||'?'
-   for(const b of $('panel').querySelectorAll('[data-do=piece]')){
-      const picked=dock.picks.includes(Number(b.dataset.i))
-      b.setAttribute('aria-pressed',String(picked))
-      if(q.type!=='pick')b.disabled=picked||taskReady()
-   }
-   for(const b of $('panel').querySelectorAll('.nKey'))b.disabled=dock.num.length>=3
-   const undo=$('panel').querySelector('.undoEntry')
-   if(undo)undo.disabled=!given()
-   const check=$('panel').querySelector('[data-do=powerCheck]')
-   check.disabled=!taskReady()
-   if(focus&&taskReady())check.focus({preventScroll:true})
-   if(focus)announce('Ответ '+(given()||'пуст'))
+function paintAnswer(notify=false){
+   const input=$('typed')
+   if(!input)return
+   if(input.value!==dock.entry)input.value=dock.entry
+   for(const b of $('panel').querySelectorAll('.nKey'))b.disabled=dock.entry.length>=3
+   const erase=$('panel').querySelector('.undoEntry')
+   if(erase)erase.disabled=!dock.entry
+   if($('langTip'))$('langTip').hidden=!/[А-Яа-яЁё]/.test(dock.entry)
+   $('panel').querySelector('[data-do=powerCheck]').disabled=!taskReady()
+   if(notify)announce(dock.entry?'Введено '+dock.entry:'Поле очищено')
+}
+function onAnswerInput(e){
+   if(e.target.id!=='typed'||!dock||dock.marked||modal!=='dock')return
+   dock.entry=dock.q.type==='number'?e.target.value.replace(/\D/g,'').slice(0,3):e.target.value.slice(0,35)
+   paintAnswer()
 }
 function reviewArea(s){
    const record=dock.marked,ok=record.correct
-   const reward=ok?'+'+record.earned+' с полёта':'Энергия за верный ответ'
-   const state=className=>'<div class="reportHead '+className+'">'+icon(ok?'bolt':'hint')+reward+'</div>'
-   const correction=ok?'':'<div class="myAnswer">Твой ответ <b>'+record.given+'</b></div>'
-   const message=!ok?'':'<div class="padNote">'+(dock.airborne?'Ты вернёшься на островок, с которого взлетел.':dock.hasFlown?'Продолжишь с того же островка.':g.word?'В прыжке лови буквы слова «'+g.l.ru+'» по порядку.':'Лови сердца с действиями. Цель для портала — '+g.goal+'.')+'</div>'
-   const follow=ok?button('fly',dock.hasFlown?'Продолжить полёт':'В полёт','play','gold')+
-     (prize(s)?button('more','Ещё задание · +'+prize(s)+' с','bolt','moreFuel'):'<small class="fullTank">Полный запас энергии</small>'):
-     button('repair',dock.q.type==='number'&&dock.q.attempt<2?'Решить похожее':'Попробовать ещё раз','again','gold')
-   return '<section class="report '+(ok?'good':'oops')+'">'+state(ok?'':'needsWork')+
-      '<p class="solved">'+record.example+'</p>'+correction+'<p class="because">'+record.why+'</p>'+message+
-      '<div class="reportBtns">'+follow+'</div></section>'
+   if(!ok){
+     return '<section class="report oops"><div class="reportHead needsWork">'+icon('hint')+'Попробуй ещё раз</div>'+
+       '<p class="solved">'+dock.q.line.replace('□','?')+'</p>'+
+       '<p class="myAnswer">Твой ответ — <b>'+record.given+'</b>. Энергия не потрачена.</p>'+
+       '<p class="because">'+dock.q.example+'</p>'+
+       '<div class="reportBtns">'+button('repair','Исправить ответ','again','gold')+
+       (dock.q.attempt>=2?button('skipTask','Другое задание',null,'moreFuel'):'')+'</div></section>'
+   }
+   const message=dock.airborne?'Продолжишь с островка, с которого взлетел. Жизни и кристаллы сохранены.':dock.hasFlown?'Продолжишь с того же островка.':
+     '<span class="checkpoint">'+pic('gem')+' Собери '+crystals(g.goal)+' и прыгни в портал '+pic('gate')+'</span>'
+   return '<section class="report good"><div class="reportHead">'+icon('bolt')+'Верно! +'+record.earned+' с полёта</div>'+
+      '<p class="solved">'+record.example+'</p><p class="because">'+record.why+'</p>'+
+      '<div class="padNote">'+message+'</div>'+
+      '<div class="reportBtns">'+button('fly',dock.hasFlown?'Продолжить полёт':'В полёт','play','gold')+
+      (prize(s)?button('more','Ещё задание · +'+prize(s)+' с','bolt','moreFuel'):'<small class="fullTank">Полный запас энергии</small>')+
+      '</div></section>'
 }
+
 function powerPanel(){
    if(!dock||!g)return
    const s=energyOf()
    const headline=dock.airborne&&dock.cause==='empty'?'Продолжишь с островка, с которого взлетел.':
-     dock.cause==='empty'?'Полёт на паузе. Жизни и находки сохранены.':
-     dock.cause==='start'?'Заработай энергию для полёта.':'Время на островке не расходуется.'
+     dock.cause==='empty'?'Полёт на паузе. Жизни и кристаллы сохранены.':
+     dock.cause==='start'?'Заработай энергию для полёта.':'Полёт на паузе.'
    const levels=flightSchool.levels[+s.word].map((t,i)=>'<button data-do="grade" data-i="'+i+'" aria-pressed="'+(s.grade===i)+'">'+t+'</button>').join('')
    const instructions='<p class="earnText">'+headline+' <b>'+icon('bolt')+'+'+prize(s)+' с за верный ответ</b></p>'
    const question=instructions+'<div class="tracks" role="group" aria-label="Выбери задания">'+levels+'</div>'+questionArea(dock.q)
@@ -1473,7 +1514,8 @@ function powerPanel(){
    show('dock','',fuelHeader(s,dock.cause)+body+(!dock.marked||!dock.marked.correct?back:''),false)
    if(!dock.marked){
       paintAnswer()
-      $('panel').focus({preventScroll:true})
+      if(!touchMode&&dock.q.type==='text')$('typed').focus({preventScroll:true})
+      else $('panel').focus({preventScroll:true})
    }
 }
 function journal(){
@@ -1514,6 +1556,7 @@ function powerAction(key,src){
    if(modal!=='dock')return true
    if(dock.marked){
       if(key==='repair'&&!dock.marked.correct)readQuestion(q)
+      if(key==='skipTask'&&!dock.marked.correct&&q.attempt>=2)readQuestion()
       if(key==='more'&&dock.marked.correct&&prize(s))readQuestion()
       return true
    }
@@ -1537,21 +1580,13 @@ function powerAction(key,src){
         if(record.correct)dock.cause='manual'
         cue(record.correct?'pick':'reject')
         powerPanel()
-        announce((record.correct?'Верно. Плюс '+record.earned+' секунд. ':'Проверь ответ. ')+record.example+'. '+record.why)
+        announce(record.correct?'Верно. Плюс '+record.earned+' секунд. '+record.example+'. '+record.why:'Проверь ответ. '+q.example)
       }
    }else{
-      if(key==='digit'&&q.type==='number'){
+      if(q.type==='number'&&key==='digit'){
          const d=String(src.textContent).trim()
-         if(/^\d$/.test(d)&&dock.num.length<3)dock.num=(dock.num==='0'?'':dock.num)+d
-      }else if(key==='piece'&&q.type!=='number'){
-         const n=Number(src.dataset.i)
-         if(!Number.isInteger(n)||!q.options[n])return true
-         if(q.type==='pick')dock.picks=[n]
-         else if(!taskReady()&&!dock.picks.includes(n))dock.picks.push(n)
-      }else if(key==='rub'){
-         if(q.type==='number')dock.num=dock.num.slice(0,-1)
-         else dock.picks.pop()
-      }else return true
+         if(/^\d$/.test(d)&&dock.entry.length<3)dock.entry=(dock.entry==='0'?'':dock.entry)+d
+      }else if(key==='rub')dock.entry=dock.entry.slice(0,-1)
       paintAnswer(true)
    }
    return true
@@ -1569,32 +1604,52 @@ function powerKey(e){
       return true
    }
    if(e.code==='Tab')return false
-   if(e.repeat){if(e.code!=='Tab')e.preventDefault();return true}
-   if(modal!=='dock'||dock.marked)return true
-   const q=dock.q
+   if(e.repeat&&['Space','Enter','NumpadEnter'].includes(e.code)){e.preventDefault();return true}
+   if(modal!=='dock'||dock.marked||e.isComposing)return true
    if(e.code==='Enter'||e.code==='NumpadEnter'){
-      if(!e.target?.closest?.('button')||e.target?.closest?.('[data-do=digit],[data-do=powerCheck],[data-do=piece]')&&taskReady()){
+      if(!e.target?.closest?.('button')||e.target?.closest?.('[data-do=digit],[data-do=powerCheck]')&&taskReady()){
          e.preventDefault();powerAction('powerCheck')
       }
-   }else if(e.key==='Backspace'||e.key==='Delete'){
-      e.preventDefault();powerAction('rub')
-   }else if(q.type==='number'&&/^\d$/.test(e.key)){
-      e.preventDefault();powerAction('digit',{textContent:e.key})
-   }else if(q.type==='letters'&&/^Key[A-Z]$/.test(e.code)){
+   }else if(dock.q.type==='number'){
+      if(e.key==='Backspace'||e.key==='Delete'){
+         e.preventDefault();powerAction('rub')
+      }else if(/^\d$/.test(e.key)){
+         e.preventDefault()
+         if(!e.repeat)powerAction('digit',{textContent:e.key})
+      }
+   }else if(e.target!==$('typed')&&!e.target?.closest?.('button')&&/^[A-Za-zА-Яа-я]$/.test(e.key)){
       e.preventDefault()
-      const i=q.options.findIndex((t,n)=>t===e.code.slice(3)&&!dock.picks.includes(n))
-      if(i!==-1)powerAction('piece',{dataset:{i}})
-   }else if(q.type!=='number'&&/^[1-9]$/.test(e.key)){
-      e.preventDefault();powerAction('piece',{dataset:{i:Number(e.key)-1}})
+      $('typed').focus();dock.entry+=e.key;paintAnswer()
    }
    return true
+}
+// The native English keyboard can reduce the usable viewport on small phones.
+function fitKeyboard(){
+ const sheet=$('sheet'),v=window.visualViewport,input=$('typed')
+ const active=!!(v&&dock?.q.type==='text'&&document.activeElement===input&&scene==='modal'&&modal==='dock'&&!dock.marked)
+ sheet.classList.toggle('editText',active)
+ if(active){
+   sheet.style.setProperty('--kbHeight',Math.round(v.height)+'px')
+   sheet.style.setProperty('--kbTop',Math.round(v.offsetTop)+'px')
+   if(v.height<innerHeight-70)requestAnimationFrame(()=>{
+      if(document.activeElement!==input)return
+      const panel=$('panel'),box=input.getBoundingClientRect(),a=panel.getBoundingClientRect()
+      if(box.bottom+65>a.bottom||box.top<a.top)panel.scrollTop+=box.top-a.top-a.height*.46
+   })
+ }
+}
+if(typeof window!=='undefined'){
+ window.visualViewport?.addEventListener('resize',fitKeyboard)
+ window.visualViewport?.addEventListener('scroll',fitKeyboard)
+ document.addEventListener('focusin',fitKeyboard)
+ document.addEventListener('focusout',()=>requestAnimationFrame(fitKeyboard))
 }
 
 
 let g=null,playingWords=false,scene='load',touchMode=matchMedia('(pointer:coarse)').matches
 let last=0,acc=0,modal='',parentScene='home',winDelay=0
 let fx=[],lastHud='',sound=false,audioCtx
-const keys=new Set(),touches=new Map(),savedKey='threeLives.skyIslands.1'
+const keys=new Set(),touches=new Map(),savedKey='threeLives.skyIslands.crystals.3'
 let records={math:[],words:[],mode:0,sound:0}
 try{
  const local=JSON.parse(localStorage.getItem(savedKey)||'{}')
@@ -1696,7 +1751,8 @@ function setMode(word){
  $('start').querySelector('span').textContent=next>0?'Остров '+(next+1):'Играть'
  const s=storeFor(word)
  $('homeLog').hidden=!s.total
- $('foot').textContent=s.fuel?'Запас энергии · '+seconds(s)+' с полёта':(word?'Учи английский':'Решай задачи')+' и получай энергию для полёта!'
+ $('foot').innerHTML=pic('gem')+'<span>Собери кристаллы и открой портал</span>'+pic('gate')
+ $('mission').innerHTML=s.fuel?'<span>Энергия на '+seconds(s)+' с</span><i>·</i><span>Можно лететь</span>':'<span>Введи ответ</span><i>→</i><span>Получи энергию</span><i>→</i><span>Лети</span>'
 }
 function home(){
  g=null;dock=null;fx=[];modal='';setScene('home');setMode(playingWords)
@@ -1710,19 +1766,19 @@ function start(i){
  $('game').focus({preventScroll:true})
 }
 function announce(msg){$('sr').textContent=msg}
+function crystals(n){return n+' '+(n===1?'кристалл':n>=2&&n<5?'кристалла':'кристаллов')}
 function sayGame(state){
- const i=state.index
- if(!state.word)return state.l.tip
- return [
- 'Поймай буквы слова «небо» по порядку. Затем войди в портал.',
- 'Двойной прыжок поможет поймать высокую букву.',
- 'Воздушный поток подбросит тебя к звезде.',
- 'Прыгни на тучку сверху, чтобы оттолкнуться.',
- 'Понадобятся две одинаковые буквы.',
- 'Лети над лишней буквой. Удерживай прыжок.',
- 'Собери слово и загляни за золотой звездой.',
- 'Последний портал ведёт к сокровищам.'
- ][i]
+ const prompts=[
+   'Собери '+crystals(state.goal)+' и прыгни в портал справа.',
+   'До высокой площадки доберёшься двойным прыжком.',
+   'Встань над вентилятором, чтобы взлететь.',
+   'Прыгни на грозовую тучку сверху и оттолкнись.',
+   'Поймай момент, когда платформы сблизятся.',
+   'Удерживай прыжок, чтобы лететь дальше.',
+   'Выбери путь между тучками. Звезда высоко над порталом.',
+   'Открой последний портал и забери сокровища.'
+ ]
+ return prompts[state.index]
 }
 function updateMapControls(){
  const short=vw<1030
@@ -1731,19 +1787,20 @@ function updateMapControls(){
 function hud(){
  if(!g)return
  updateFuel()
- const message=g.docked&&g.time>0?($('game').classList.contains('touch')?'Ты на островке. Нажми стрелку или прыгни.':'Ты на островке. Нажми → или пробел.'):g.noticeTime>0?g.notice:g.ready?'Портал открыт!':!g.sol?'Верни последнее сердце ↶':g.introTime>0?sayGame(g):''
+ const message=g.docked&&g.time>0?($('game').classList.contains('touch')?'Ты на островке. Нажми стрелку или прыгни.':'Ты на островке. Нажми → или пробел.'):g.noticeTime>0?g.notice:g.ready?'Портал открыт! Прыгни в него.':(g.introTime>0||g.index===0&&!g.val)?sayGame(g):''
  const signature=[g.index,g.word,g.val,g.ready,g.lives,g.star,message,g.log.length,vw].join('|')
  if(signature===lastHud)return
  lastHud=signature;updateMapControls()
  $('lives').innerHTML=[0,1,2].map(i=>pic('ruby','',i<g.lives?'':'off')).join('')+pic('star','',g.star?'':'off')
  $('lives').setAttribute('aria-label','Осталось жизней — '+g.lives+(g.star?'. Звезда собрана':''))
- $('goalName').textContent=g.word?g.l.ru.toUpperCase():g.ready?'Готово':'Цель'
- $('counter').textContent=g.word?g.val+'·'.repeat(g.goal.length-g.val.length):g.val+' / '+g.goal
+ $('goalName').textContent=g.ready?'Портал':'Кристаллы'
+ $('counter').textContent=g.ready?'Открыт':g.val+' / '+g.goal
+ $('gemIcon').innerHTML=pic(g.ready?'gate':'gem')
  $('objective').classList.toggle('ready',g.ready)
- const fraction=g.word?g.val.length/g.goal.length:g.val/g.goal
+ $('objective').setAttribute('aria-label',g.ready?'Портал открыт':'Собрано кристаллов '+g.val+' из '+g.goal)
+ const fraction=g.val/g.goal
  $('meter').style.setProperty('--meter',100*clamp(fraction,0,1)+'%')
  $('callout').hidden=!message;$('callout').textContent=message
- $('rewind').disabled=g.log.length===0;$('rewind').classList.toggle('warn',!g.sol)
  announce($('counter').textContent+' '+message)
 }
 function button(doit,title,i,style=''){
@@ -1775,8 +1832,8 @@ function clearSheet(){
 function pause(){
  if(!g||g.won||g.lost)return
  if(scene!=='play')parentScene='play'
- const detail=g.word?'Собери слово «'+g.l.ru+'» по-английски.':'Набери ровно '+g.goal+'. Начальное число — '+g.l.start+'.'
- const sub=g.log.length?(g.word?g.val:g.log.map(v=>v.before+' '+v.op[0]+' '+v.op.slice(1)+' = '+v.after).join(' · ')):''
+ const detail=g.ready?'Портал открыт! Прыгни в него.':'Осталось собрать '+crystals(g.goal-g.val)+'. Потом прыгни в портал.'
+ const sub='Энергия на '+seconds(energyOf())+' с · '+(g.word?'Английский':'Математика')
  show('pause','Пауза','<p class="sub">Остров '+(g.index+1)+'  ·  '+g.l.title+'</p>'+
  '<p>'+detail+'</p>'+(sub?'<p class="details">'+sub+'</p>':'')+
  button('resume','Продолжить','play','gold')+'<div class="line">'+button('retry','Сначала','again')+button('help','Правила','help')+
@@ -1787,12 +1844,11 @@ function help(){
  const row=(k,t)=>'<p>'+pic(k)+'<span>'+t+'</span></p>'
  const move=$('game').classList.contains('touch')?'Стрелки внизу — бег. Правая кнопка — прыжок.':'Беги стрелками или A и D. Пробел — прыжок.'
  show('help','Как играть',
-   '<div class="rules">'+row('flight','<b>Верный ответ даёт 8 секунд движения.</b> Нажми молнию, чтобы пополнить запас. На месте энергия не тратится.')+
+   '<div class="rules">'+row('flight','<b>Сам введи ответ и получи 8 секунд движения.</b> Нажми молнию, чтобы пополнить запас. На месте энергия не тратится.')+
    row('stand','Когда энергия закончится, откроются задания. После них кот вернётся на <b>последний островок</b>.')+
    row('leap',move+' Нажми ещё раз в воздухе для <b>двойного прыжка</b>.')+
    row('feather','Удерживай прыжок, чтобы <b>планировать</b>. Отпусти для приземления.')+
-   row('ruby',playingWords?'Лови буквы по порядку. Собери <b>английское слово</b> по русской подсказке.':
-   'Касайся сердец, чтобы изменить число. Цель справа от черты. Каждое действие применяется <b>сразу</b>. Кнопка ↶ возвращает последнее сердце.')+
+   row('gem','Собирай <b>голубые кристаллы</b>. Вверху видно, сколько ты уже собрал и сколько нужно для открытия портала.')+
    row('storm','Падая в облака или задевая тучку сбоку, теряешь жизнь. <b>Прыгни сверху</b>, чтобы оттолкнуться.')+
    row('gate','Когда портал откроется, войди в него. Золотая звезда на острове даёт дополнительную награду.')+
    '</div>'+button('back','Понятно',null,'gold'))
@@ -1801,22 +1857,22 @@ function rating(n){return [1,2,3].map(i=>pic('star','',i<=n?'':'off')).join('')}
 function atlas(){
  const a=scores(),sum=a.reduce((x,y)=>x+y,0)
  const list=maps.map((l,i)=>'<button data-do="to" data-level="'+i+'" class="'+(l.night?'night ':'')+((g?.index??0)===i?'current':'')+'" aria-label="'+(i+1)+'. '+l.title+', звёзд '+(a[i]||0)+'">'+
- (i+1)+'<small>'+(playingWords?l.ru:'цель '+l.goal)+'</small><span>'+rating(a[i]||0)+'</span></button>').join('')
- show('atlas','Карта островов','<p class="sub">'+(playingWords?'Английские слова':'Код портала')+' · Звёзды '+sum+' / '+maps.length*3+'</p>'+
+ (i+1)+'<small>'+(pic('gem')+' × '+gemGoal(i))+'</small><span>'+rating(a[i]||0)+'</span></button>').join('')
+ show('atlas','Карта островов','<p class="sub">'+(playingWords?'Английский':'Математика')+' · Звёзды '+sum+' / '+maps.length*3+'</p>'+
  '<div class="atlas">'+list+'</div><p>Выбери любой остров. Чем дальше, тем сложнее маршрут.</p>'+
- '<div class="line">'+button('swap',playingWords?'Перейти к числам':'Перейти к словам',playingWords?'number':'letters')+button('home','На главную')+'</div>')
+ '<div class="line">'+button('swap',playingWords?'Математика':'Английский',playingWords?'number':'letters')+button('home','На главную')+'</div>')
 }
 function lost(){
  show('lost','Ещё один полёт?',pic('leap','','panelHero')+'<p>Три жизни закончились. Звёзды за пройденные острова остались у тебя.</p>'+
  button('retry','Попробовать снова','again','gold')+'<div class="line">'+button('journal','Итоги заданий','log')+button('atlas','Карта','map')+button('home','На главную')+'</div>',false)
 }
 function complete(){
- const rank=1+Number(g.star)+Number(g.falls===0&&g.hints===0&&g.rewinds===0&&g.misses===0)
+ const rank=1+Number(g.star)+Number(g.falls===0&&g.hints===0)
  const a=scores();a[g.index]=Math.max(rank,a[g.index]||0);save()
  const final=g.index===maps.length-1,done=maps.every((_,i)=>a[i])
- const summary=g.word?g.goal+'  ·  '+g.l.ru:g.log.map(x=>x.before+' '+x.op[0]+' '+x.op.slice(1)+' = '+x.after).join('  ·  ')
- const advice=rank===3?'Все три звезды твои!':!g.star?'Хочешь ещё одну звезду? Поймай её в полёте до входа в портал.':'Третья звезда — за полёт без ошибок, потерь, возвратов и подсказок.'
- const label=final?(done?(playingWords?'Попробовать числа':'Попробовать слова'):'Карта островов'):'Следующий остров'
+ const summary=pic('gem')+' '+crystals(g.val)+' · '+pic('ruby')+' '+g.lives+' из 3'
+ const advice=rank===3?'Все три звезды твои!':!g.star?'Хочешь ещё одну звезду? Поймай её в полёте до входа в портал.':'Третья звезда — за полёт без потери жизней и подсказок.'
+ const label=final?(done?(playingWords?'Математика':'Английский'):'Карта островов'):'Следующий остров'
  show('complete',final?'Сундук открыт!':'Остров пройден!',
    (final?pic('chest','','panelHero'):'')+'<div class="rating" aria-label="'+rank+' звёзд из 3">'+rating(rank)+'</div>'+
    '<p class="details">'+summary+'</p><p>'+advice+'</p>'+
@@ -1845,9 +1901,8 @@ function act(key,src){
    case 'retry':if(g)start(g.index);break
    case 'home':home();break
    case 'pause':pause();break
-   case 'undo':if(scene==='play')rewind(g);break
    case 'hint':if(scene==='play')guide(g);break
-   case 'resume':if(g&&energyOf().fuel){setScene('play');hud()}break
+   case 'resume':if(g&&energyOf().fuel){modal='';setScene('play');hud();$('game').focus({preventScroll:true})}break
    case 'help':help();break
    case 'atlas':atlas();break
    case 'swap':setMode(!playingWords);atlas();break
@@ -1879,12 +1934,11 @@ function pressKey(e){
    e.preventDefault();act('start');return
  }
  if(scene!=='play')return
- if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyA','KeyD','KeyW','KeyS','Space','KeyZ','Backspace','KeyH'].includes(k)){
+ if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyA','KeyD','KeyW','KeyS','Space','KeyH'].includes(k)){
     e.preventDefault()
     if(e.repeat||keys.has(k))return
     keys.add(k);audioOpen()
     if(['ArrowUp','KeyW','Space'].includes(k))jump(g)
-    else if(k==='KeyZ'||k==='Backspace')rewind(g)
     else if(k==='KeyH')guide(g)
  }
 }
@@ -1961,6 +2015,7 @@ function frame(now){
  requestAnimationFrame(frame)
 }
 async function boot(){
+ document.addEventListener('input',onAnswerInput)
  $('game').setAttribute('tabindex','-1')
  $('full').hidden=!document.fullscreenEnabled||typeof document.documentElement.requestFullscreen!=='function'
  await loadArt();measure();syncSound();home()
